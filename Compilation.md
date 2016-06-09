@@ -1,4 +1,4 @@
-# P# compiler
+# P# Compiler
 The P# compiler can be used to parse a P# program, rewrite it to C# and finally compile it to an executable. To invoke the compiler use the following command:
 
 ```
