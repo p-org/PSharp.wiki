@@ -1,5 +1,3 @@
-# Overview of the P# Project
-
 P# is a toolkit for **building**, **analyzing**, **systematically testing** and **debugging** asynchronous reactive software, such as web-services and distributed systems.
 
 ## Features
