@@ -14,6 +14,12 @@
 
 [P# Replayer/Debugger](https://github.com/p-org/PSharp/wiki/Bug-Reproduction)
 
-## Contributors
+## Contributing
 
 [Contributing Code](https://github.com/p-org/PSharp/wiki/Contributing-Code)
+
+## Documents
+
+[Manual](https://github.com/p-org/PSharp/blob/master/Docs/Manual/manual.pdf)
+
+[Publications](https://github.com/p-org/PSharp/wiki/Publications)
