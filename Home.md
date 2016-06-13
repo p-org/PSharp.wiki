@@ -10,3 +10,7 @@
 - [Compiler](https://github.com/p-org/PSharp/wiki/Compilation)
 - [Tester](https://github.com/p-org/PSharp/wiki/Testing)
 - [Replayer](https://github.com/p-org/PSharp/wiki/Bug-Reproduction)
+
+# Applications
+- [Testing Azure Service Fabric Applications](https://github.com/p-org/PSharpModels)
+- [Testing Microsoft Orleans Applications](https://github.com/p-org/PSharpModels)
