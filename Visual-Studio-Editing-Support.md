@@ -16,7 +16,12 @@ Update your csproj file to include a reference to psharp.targets as follows:
     <!-- Insert this line -->
     <Import Project="$(PSharpBinaries)\PSharp.targets" />       
  
-Mark “Build Action” for all .psharp files to PSharp. 
+Mark “Build Action” for all .psharp files to PSharp. See image:
+![Setting Build Action to PSharp](https://github.com/p-org/PSharp/blob/master/Docs/BuildActionToPSharp.png)
+
+## Sample
+
+See `Samples/VisualStudio/MixedCSharpPsharpEditing`
 
 ## To keep in mind
 
