@@ -20,6 +20,6 @@ Mark “Build Action” for all .psharp files to PSharp.
 
 ## To keep in mind
 
-1. You still have to use 'PSharpCompiler' and 'PSharpTester' as before for deployment and testing. Do not use the executable produced by Visual Studio. The 'PSharpCompiler' does additional rewriting of the C# code to ensure correct  semantics. The above feature is only to ease development.
+1. You still have to use `PSharpCompiler` and `PSharpTester` as before for deployment and testing of your program. **Do not use the executable produced by Visual Studio**. The `PSharpCompiler` does additional rewriting of the C# code to ensure correct  semantics. The above feature is only to ease development.
 2. If you edit a type in a .psharp file and save the file, it will not automatically show up in the C# world. You’ll need to hit build first (it is fine even if the whole project doesn’t build).
  
