@@ -1,6 +1,6 @@
-# Writing .psharp code in Visual Studio
+# Writing Mixed P# and C# code
 
-If you are writing mixed C# and P# code, and want to use Visual Studio for editing, you will find the following instruction useful. This will:
+If you are writing mixed C# and P# code (using P# syntax), and want to use Visual Studio for editing, you will find the following instruction useful. This will:
 
 - Allow the use of Intellisense in the C# world. You will even see types (such as events, machines, etc.) defined in the P# syntax.
 - If you make compilation errors in P# code, Visual Studio will flag it.
