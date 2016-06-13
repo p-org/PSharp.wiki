@@ -14,3 +14,5 @@ To compile only a specific project in the solution use the option `/p:${PROJECT_
 To compile as a library (dll) use the option `/t:lib`.
 
 To compile for testing use the option `/t:test`.
+
+To see the available command line options use the option `/?`.
