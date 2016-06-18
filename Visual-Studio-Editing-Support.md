@@ -1,6 +1,19 @@
 # Writing Mixed P# and C# code
 
-If you are writing mixed C# and P# code (using P# syntax), and want to use Visual Studio for editing, you will find the following instructions useful. This will:
+P# fully interoperates with C#. The P# compiler works by generating C# code and then
+using the C# compiler. A useful convention when writing mixed C# and P# programs
+is to write all machine and state declarations compactly in P# syntax. And write
+the actual event handlers in C# syntax in a C# file to get full use of 
+Intllisense and other IDE features of VS including debugging.
+
+## Sample
+
+Please set the environment variable `PSharpBinaries` to point to the `Psharp\Binaries` folder. Then
+open `Samples/VisualStudio/MixedCSharpPsharpEditing/MixedCSharpPsharpEditing.sln`.
+
+## Useful Instructions
+
+You will find the following instructions useful. We already follow these in the sample indicated above. These instructions will:
 
 - Allow the use of Intellisense in the C# world. You will even see types (such as events, machines, etc.) defined in the P# syntax.
 - If you make compilation errors in P# code, Visual Studio will flag it.
@@ -19,9 +32,7 @@ Update your csproj file to include a reference to psharp.targets as follows:
 Mark “Build Action” for all .psharp files to PSharp. See image:
 ![Setting Build Action to PSharp](https://github.com/p-org/PSharp/blob/master/Docs/BuildActionToPSharp.png)
 
-## Sample
 
-See `Samples/VisualStudio/MixedCSharpPsharpEditing`
 
 ## To keep in mind
 
