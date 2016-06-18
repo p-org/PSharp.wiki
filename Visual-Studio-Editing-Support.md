@@ -1,10 +1,9 @@
 # Writing Mixed P# and C# code
 
-P# fully interoperates with C#. The P# compiler works by generating C# code and then
-using the C# compiler. A useful convention when writing mixed C# and P# programs
+A useful convention when writing mixed C# and P# programs
 is to write all machine and state declarations compactly in P# syntax. And write
 the actual event handlers in C# syntax in a C# file to get full use of 
-Intllisense and other IDE features of VS including debugging.
+IDE features of VS, including debugging.
 
 ## Sample
 
