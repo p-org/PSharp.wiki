@@ -7,7 +7,7 @@ IDE features of VS, including debugging.
 
 ## Sample
 
-Please set the environment variable `PSharpBinaries` to point to the `Psharp\Binaries` folder. Then
+Set the environment variable `PSharpBinaries` to point to the `Psharp\Binaries` folder. Then
 open `Samples/VisualStudio/MixedCSharpPsharpEditing/MixedCSharpPsharpEditing.sln`.
 
 ## Useful Instructions
