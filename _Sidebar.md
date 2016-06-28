@@ -9,6 +9,10 @@
 [P# Tester](https://github.com/p-org/PSharp/wiki/Testing)  
 [P# Replayer/Debugger](https://github.com/p-org/PSharp/wiki/Bug-Reproduction)
 
+## Features
+
+[Program Visualization](https://github.com/p-org/PSharp/wiki/P%23-Program-Visualization)
+
 ## Contributing
 
 [Contributing Code](https://github.com/p-org/PSharp/wiki/Contributing-Code)
