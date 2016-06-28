@@ -10,7 +10,9 @@
 - [P# Compiler](https://github.com/p-org/PSharp/wiki/Compilation)
 - [P# Tester](https://github.com/p-org/PSharp/wiki/Testing)
 - [P# Replayer/Debugger](https://github.com/p-org/PSharp/wiki/Bug-Reproduction)
-- [P# Program Visualization](https://github.com/p-org/PSharp/wiki/P%23-Program-Visualization)
+
+# Features
+- [Program Visualization](https://github.com/p-org/PSharp/wiki/P%23-Program-Visualization)
 
 # Applications
 - [Testing Azure Service Fabric Applications](https://github.com/p-org/PSharpModels)
