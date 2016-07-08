@@ -7,7 +7,7 @@
 
 [P# Compiler](https://github.com/p-org/PSharp/wiki/Compilation)  
 [P# Tester](https://github.com/p-org/PSharp/wiki/Testing)  
-[P# Replayer/Debugger](https://github.com/p-org/PSharp/wiki/Bug-Reproduction)
+[P# Replayer/Debugger](https://github.com/p-org/PSharp/wiki/Bug-Reproduction)  
 [P# Trace Viewer](https://github.com/p-org/PSharp/wiki/Trace-Viewing)
 
 ## Features
