@@ -29,7 +29,7 @@ Update your csproj file to include a reference to psharp.targets as follows:
     <Import Project="$(PSharpBinaries)\PSharp.targets" />       
  
 Mark “Build Action” for all .psharp files to PSharp. See image:
-![Setting Build Action to PSharp](https://github.com/p-org/PSharp/blob/master/Docs/BuildActionToPSharp.png)
+![Setting Build Action to PSharp](https://github.com/p-org/PSharp/blob/master/Docs/Figures/BuildActionToPSharp.png)
 
 
 
