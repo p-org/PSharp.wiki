@@ -13,6 +13,7 @@
 
 # Features
 - [Program Visualization](https://github.com/p-org/PSharp/wiki/P%23-Program-Visualization)
+- [Trace Viewing](https://github.com/p-org/PSharp/wiki/Trace-Viewing)
 
 # Applications
 - [Testing Azure Service Fabric Applications](https://github.com/p-org/PSharpModels)
