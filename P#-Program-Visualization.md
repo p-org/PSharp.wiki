@@ -15,4 +15,4 @@ Go to the folder `Samples\PSharpAsLibrary`. Build and test the `PingPong` sample
 
 Open the file `Binaries\Debug\Output\PingPong.dgml`
 
-![](https://github.com/p-org/PSharp/blob/master/Docs/PingPongVisualization.PNG)
+![](https://github.com/p-org/PSharp/blob/master/Docs/Figures/PingPongVisualization.PNG)
