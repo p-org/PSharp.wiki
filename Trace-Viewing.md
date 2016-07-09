@@ -26,13 +26,17 @@ In the following figure, the trace viewer focuses on any action that caused a `V
 
 ![](https://github.com/p-org/PSharp/blob/master/Docs/Figures/TraceViewer/trace_viewer_2.png)
 
+### Trace Searching
+
+You can use the search text box (Ctrl+F) to find strings in the trace. All rows that do not contain the searched string will fade. By pressing enter you can move to the next row containing the string.
+
 ### Trace View Collapse
 
-You are also able to collapse the trace view by _double-clicking_ a cell. This hides all actions not related to the selected cell, similar to the following figure:
+You are also able to collapse the trace view by selecting a cell and then clicking the `Collapse` menu button. This hides all actions not related to the selected cell, similar to the following figure:
 
 ![](https://github.com/p-org/PSharp/blob/master/Docs/Figures/TraceViewer/trace_viewer_3.png)
 
-To reset the trace view, click outside of the trace view (or move the mouse outside of the trace view).
+To reset the trace view, click the `Expand` menu button (or click outside the trace view).
 
 ## Trace Visualization
 
