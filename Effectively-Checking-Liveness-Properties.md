@@ -10,7 +10,7 @@ The tester accepts a flag `/max-steps:N`. Using this flag, the user can say that
 
 ```
 PSharpCompiler.exe /s:Samples.sln /p:Raft /t:test
-PSharpTester.exe /test:Binaries\Debug\Raft.dll /i:10 /parallel:4 /sch:portfolio /max-steps:100
+PSharpTester.exe /test:Binaries\Debug\Raft.dll /i:10 /parallel:4 /sch:portfolio /max-steps:200
 ```
 
 The tester will produce output, ending with something like the following:
