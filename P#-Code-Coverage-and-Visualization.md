@@ -6,7 +6,7 @@ A tuple `(M, S, E)` is said to be _defined_ if state S of machine M is prepared 
 
 A tuple `(M, S, E)` is said to be _covered_ by a test run if state S of machine M actually dequeues an event of type E during an execution.
 
-Event coverage is the number of tuples covered divided by the number of tuples defined in the program. The higher this metric, the better testing exercised asynchrony in the program. As with other coverage metrics, obtaining 100% coverage may be unrealistic as it depends on the particular test harness.
+Event coverage is the number of tuples covered divided by the number of tuples defined in the program. The higher this metric, the better testing exercised asynchrony in the program. As with other coverage metrics, obtaining 100% coverage may be unrealistic as it depends on the particular test harness being used.
 
 # Usage
 
