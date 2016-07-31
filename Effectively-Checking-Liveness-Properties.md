@@ -20,8 +20,8 @@ The tester will produce output, ending with something like the following:
 ... Scheduling statistics:
 ..... Explored 40 schedules: 20 fair and 20 unfair.
 ..... Number of scheduling points (in fair terminating schedules): 78 (min), 352 (avg), 726 (max).
-..... The max-steps bound of '200' was exceeded in 85.00% of the fair schedules.
-..... Hit max-steps bound of '200' in 60.00% of the unfair schedules.
+..... Exceeded the max-steps bound of '200' in 85.00% of the fair schedules.
+..... Hit the max-steps bound of '200' in 60.00% of the unfair schedules.
 ... Elapsed 11.4442111 sec.
 . Done
 ```
@@ -33,8 +33,8 @@ Note the line that reads `The max-steps bound of '200' was exceeded in 85.00% of
 ... Scheduling statistics:
 ..... Explored 40 schedules: 20 fair and 20 unfair.
 ..... Number of scheduling points (in fair terminating schedules): 79 (min), 317 (avg), 966 (max).
-..... The max-steps bound of '1000' was exceeded in 20.00% of the fair schedules.
-..... Hit max-steps bound of '1000' in 5.00% of the unfair schedules.
+..... Exceeded the max-steps bound of '1000' in 20.00% of the fair schedules.
+..... Hit the max-steps bound of '1000' in 5.00% of the unfair schedules.
 ... Elapsed 16.4418592 sec.
 . Done
 ```
@@ -56,4 +56,3 @@ The P# tester works by taking over the scheduling of the P# program. It uses one
 When using the portfolio scheduler, multiple schedulers are used, with an equal mix of fair and unfair schedulers. Because of their nature, unfair schedulers are expected to generate longer than usual executions. The unfairness in scheduling can lead to starvation of certain machine which may stall progress. The expected length of a program's execution is best determined by looking at lengths of "fair terminating executions", i.e., executions that terminate under a fair scheduler.
 
 When a user supplies the flag `/max-steps:N`, executions under an unfair scheduler is forced to stop after N steps. Whereas, an execution under a fair scheduler can go to up 10*N steps. Further, if the execution stays in a hot state for more than 5*N steps, a liveness bug is flagged. The user can additionally supply the flag `/max-steps:N:M` to limit fair schedulers to explore only up to M steps (instead of 10*N).
-
