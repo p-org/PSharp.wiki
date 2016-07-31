@@ -1,5 +1,3 @@
-# This page is under construction!
-
 # Checking Liveness Properties using P# #
 
 The presence of Monitors that have `hot` and `cold` states implicitly specifies two assertions. First, any terminated execution of the program must not have a monitor in the hot state. Second, the program should not have infinite executions in which the execution remains in a hot (or a non-cold) state infinitely often without transitioning to a cold state. 
