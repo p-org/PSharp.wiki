@@ -6,7 +6,7 @@ The presence of Monitors that have `hot` and `cold` states implicitly specifies 
 
 While the former is a safety property and easily checked, the latter requires generation of infinite executions, which is not really possible in practice and we must resort to heuristics. In practice, the tester only looks for executions with a very long suffix that does not transition to a cold state. The definition of what is _long_ is where the user must be involved. 
 
-The tester accepts a flag `/max-steps:N`. Using this flag, the user can say that the program is expected to execute around N steps. Executions substantially longer than N are treated as potential infinite executions. But what is a step and how does one estimate N? This happens using a few iterations of the tester. For example, consider the sample program in `Samples\PSharpAsLibrary\Raft`. Lets say we compile and test it as follows, where we conservatively set N as 100:
+The tester accepts a flag `/max-steps:N`. Using this flag, the user can say that the program is expected to execute around N steps. Executions substantially longer than N are treated as potential infinite executions. But what is a step and how does one estimate N? This happens using a few iterations of the tester. For example, consider the sample program in `Samples\PSharpAsLibrary\Raft`. Lets say we compile and test it as follows, where we conservatively set N as 200:
 
 ```
 PSharpCompiler.exe /s:Samples.sln /p:Raft /t:test
@@ -17,32 +17,30 @@ The tester will produce output, ending with something like the following:
 
 ```
 ... Found 0 bugs.
-... Explored 40 schedules.
-..... Hit max-steps bound of '100' in 87.50% schedules.
-... Statistics from fair terminating schedules:
-..... Instrumented 103 scheduling points (on average).
-..... Instrumented 80 scheduling points (min).
-..... Instrumented 152 scheduling points (max).
-... Elapsed 11.5458421 sec.
+... Scheduling statistics:
+..... Explored 40 schedules: 20 fair and 20 unfair.
+..... Number of scheduling points (in fair terminating schedules): 78 (min), 352 (avg), 726 (max).
+..... The max-steps bound of '200' was exceeded in 85.00% of the fair schedules.
+..... Hit max-steps bound of '200' in 60.00% of the unfair schedules.
+... Elapsed 11.4442111 sec.
 . Done
 ```
 
-Many (87.5%) executions hit the max-steps bound. This prompts us to increase the bound and try again. We increase to 1000, re-run the tester and this time get an output like:
+Note the line that reads `The max-steps bound of '200' was exceeded in 85.00% of the fair schedules`. It means that the program execution exceeded 200 steps several times (85% of the times) to reach termination. The line above it indicates that execution lengths ranged from 78 steps to 726 steps, averaging 352 steps. We increase the bound to 1000, re-run the tester and this time get an output like:
 
 ```
 ... Found 0 bugs.
-... Explored 40 schedules.
-..... Hit max-steps bound of '1000' in 17.50% schedules.
-... Statistics from fair terminating schedules:
-..... Instrumented 283 scheduling points (on average).
-..... Instrumented 193 scheduling points (min).
-..... Instrumented 836 scheduling points (max).
-... Elapsed 11.5458421 sec.
+... Scheduling statistics:
+..... Explored 40 schedules: 20 fair and 20 unfair.
+..... Number of scheduling points (in fair terminating schedules): 79 (min), 317 (avg), 966 (max).
+..... The max-steps bound of '1000' was exceeded in 20.00% of the fair schedules.
+..... Hit max-steps bound of '1000' in 5.00% of the unfair schedules.
+... Elapsed 16.4418592 sec.
 . Done
 ```
 
-We hit the bound much fewer times. One can argue picking a max-steps bound that is very large. However, this will considerably slow down the tester and it will wait that much longer before killing an execution.
+The testing is a little bit slower: taking 16 seconds for the same number of iterations. But we hit the bound much fewer times, making the testing more effective. One can argue picking a max-steps bound that is very large. However, this will considerably slow down the tester.
 
-To understand this, we need to clarify the concept of fair scheduling.
+To understand the details behind _fair_ and _unfair_ scheduling that is mentioned in the output, we move on to next section targeted towards more advanced usage of P#. 
 
 ## Fair and Unfair Scheduling
