@@ -26,7 +26,7 @@ The tester will produce output, ending with something like the following:
 . Done
 ```
 
-Note the line that reads `The max-steps bound of '200' was exceeded in 85.00% of the fair schedules`. It means that the program execution exceeded 200 steps several times (85% of the times) to reach termination. The line above it indicates that execution lengths ranged from 78 steps to 726 steps, averaging 352 steps. We increase the bound to 1000, re-run the tester and this time get an output like:
+Note the line that reads `The max-steps bound of '200' was exceeded in 85.00% of the fair schedules`. It means that the program execution exceeded 200 steps several times (85% of the times) to reach termination. The line above it indicates that execution lengths ranged from 78 steps to 726 steps, averaging 352 steps. Going by this output, we decide to  increase the bound to 1000, re-run the tester and this time get an output like:
 
 ```
 ... Found 0 bugs.
