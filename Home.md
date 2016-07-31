@@ -14,6 +14,7 @@
 
 # Features
 - [Code Coverage and Visualization](https://github.com/p-org/PSharp/wiki/P%23-Code-Coverage-and-Visualization)
+- [Effectively Checking Liveness Properties](https://github.com/p-org/PSharp/wiki/Effectively-Checking-Liveness-Properties)
 
 # Applications
 - [Testing Azure Service Fabric Applications](https://github.com/p-org/PSharpModels)
