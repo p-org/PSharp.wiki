@@ -12,7 +12,7 @@
 
 ## Features
 
-[Program Visualization](https://github.com/p-org/PSharp/wiki/P%23-Program-Visualization)
+[Code Coverage and Visualization](https://github.com/p-org/PSharp/wiki/P%23-Program-Visualization)
 
 ## Contributing
 
