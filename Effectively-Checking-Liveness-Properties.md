@@ -6,7 +6,7 @@ The presence of Monitors that have `hot` and `cold` states implicitly specifies 
 
 While the former is a safety property and easily checked, the latter requires generation of infinite executions, which is not really possible in practice and we must resort to heuristics. The P# tester only looks for executions with a very long suffix that does not transition to a cold state. The definition of what is _long_ is where the user must be involved. 
 
-The tester accepts a flag `/max-steps:N`. Using this flag, the user can say that the program is expected to execute around N steps. Executions substantially longer than N are treated as potential infinite executions. But what is a step and how does one estimate N? This happens using a few iterations of the tester. For example, consider the sample program in `Samples\PSharpAsLibrary\Raft`. Lets say we compile and test it as follows, where we conservatively set N as 200:
+The tester accepts a flag `/max-steps:N`. Using this flag, the user can say that the program is expected to execute around N steps. Executions substantially longer than N are treated as potential infinite executions. But what is a step and how does one estimate N? This happens using a few iterations of the tester. For example, consider the sample program in `Samples\PSharpAsLibrary\Raft`. Lets say we compile and test it as follows, where we randomly choose to set N as 200:
 
 ```
 PSharpCompiler.exe /s:Samples.sln /p:Raft /t:test
