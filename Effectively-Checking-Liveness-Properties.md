@@ -45,9 +45,9 @@ To understand the details behind _fair_ and _unfair_ scheduling that is mentione
 
 ## Fair and Unfair Scheduling
 
-We refer interested readers to the following technical paper:
+We refer interested readers to the following technical paper that explains the concept behind fair and unfair scheduling:
 
-Fair stateless model checking. Madan Musuvathi and Shaz Qadeer. [PDF](https://www.microsoft.com/en-us/research/publication/fair-stateless-model-checking/)
+**Fair stateless model checking. Madan Musuvathi and Shaz Qadeer. PLDI 2008. [PDF](https://www.microsoft.com/en-us/research/publication/fair-stateless-model-checking/)**
 
 Consider a program with two machines A and B. The machine A continuously sends an event to itself until it receives a message from B. The machine B is ready to send the message to A immediately upon creation. (Contrast this example to Figure 3 of the paper.) This program has an infinite execution: where A is continuously scheduled without giving B a chance. Such an infinite execution is called _unfair_ because B is starved over an infinitely long period of time, which is unrealistic in modern systems.
 
