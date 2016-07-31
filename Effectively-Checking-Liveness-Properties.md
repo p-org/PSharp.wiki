@@ -39,7 +39,7 @@ Note the line that reads `The max-steps bound of '200' was exceeded in 85.00% of
 . Done
 ```
 
-The testing is a little bit slower: taking 16 seconds for the same number of iterations. But we hit the bound much fewer times, making the testing much more effective as it more often covers the entire length of program execution. In general, it is not necessary to make this percentage go to zero. Often times, programs can exceed their expected length of execution, either through bugs, or corner-case scheduling that delays important events more than usual. One can argue picking a max-steps bound that is very large. However, this will considerably slow down the tester. Thus, we anticipate the user doing a few iterations with the tester before settling down on the desired max-steps bound.
+The testing is a little bit slower: taking 16 seconds for the same number of iterations. But we hit the bound much fewer times, making the testing much more effective as it more often covers the entire length of program execution. In general, it is not necessary to make this percentage go to zero. Often times, programs can exceed their expected length of execution, either through bugs, or corner-case scheduling that delays important events more than usual. One can argue picking a max-steps bound that is very large. However, this will considerably slow down the tester (when using unfair schedulers; see the next section for details). Thus, we anticipate the user doing a few iterations with the tester before settling down on the desired max-steps bound.
 
 To understand the details behind _fair_ and _unfair_ scheduling that is mentioned in the output above, we move on to next section targeted towards more advanced usage of P#. 
 
