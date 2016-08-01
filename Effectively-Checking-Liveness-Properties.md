@@ -1,6 +1,6 @@
 # Checking Liveness Properties using P# #
 
-The presence of Monitors that have `hot` and `cold` states implicitly specifies two assertions. We will refer to monitor states that are marked neither `hot` nor `cold` as `warm` states. First, any terminated execution of the program must not have a monitor in the hot state. Second, the program should not have infinite executions in which the execution remains in hot (or warm) states infinitely often without transitioning to a cold state. 
+The presence of Monitors that have `hot` and `cold` states implicitly specifies two assertions. We will refer to monitor states that are marked neither `hot` nor `cold` as `warm` states. First, any terminated execution of the program must not have a monitor in a hot state. Second, the program should not have infinite executions that remain in hot (or warm) states infinitely often without transitioning to a cold state. 
 
 While the former is a safety property and easily checked, the latter requires generation of infinite executions, which is not really possible in practice and we must resort to heuristics. P# maintains a _temperature_ for each monitor. The temperature goes up by a unit if the monitor transitions to a hot state, it goes to zero on a transition to a cold state and stays the same on transition to a warm state. The P# tester looks for executions where the temperature of a monitor exceed a particular large threshold. The definition of what is _large_ is where the user must be involved. 
 
