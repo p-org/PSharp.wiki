@@ -7,7 +7,7 @@ The P# race detector detects data races that occur during the execution of a P# 
 The P# race detector depends on these DLLs to dynamically instrument the memory accesses of the program.
 The race detector requires two DLLs 1)`Microsoft.ExtendedReflection.dll` and 2) `Microsoft.ExtendedReflection.ClrMonitor.X86.dll` which come with the CHESS tool that can be obtained [here](http://chesstool.codeplex.com/SourceControl/latest#README.txt).
 
-Place these DLLs in the directory ${PATH_TO_PSharp}\AddOns\DynamicRaceDetection\ExtendedReflection
+Place these DLLs in the directory `${PATH_TO_PSharp}\AddOns\DynamicRaceDetection\ExtendedReflection`
 where ${PATH_TO_PSharp} is the path to your PSharp directory.
 
 ## Building the race detector
