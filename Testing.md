@@ -20,6 +20,6 @@ You can also provide a **timeout**, by providing the flag `/timeout:N` (N > 0, w
 
 The P# tester supports **parallel** and **portfolio** testing.
 
-To enable parallel testing, you must run `PSharpTester.exe` with _admin access_, and provide the flag `/parallel:N` (N > 1, with N specifying the number of parallel testing processes to be spawned). By default, the tester spawns the same testing process multiple times (using different random seeds).
+To enable parallel testing, you must run `PSharpTester.exe`, and provide the flag `/parallel:N` (N > 1, with N specifying the number of parallel testing processes to be spawned). By default, the tester spawns the same testing process multiple times (using different random seeds).
 
 To enable portfolio testing, you must run `PSharpTester.exe` in parallel (as specified above), and also provide the flag `/sch:portfolio`. Portfolio testing currently spawns N (depending on `/parallel:N`) testing processes that use a collection of randomized exploration strategies (including fuzzing with different seeds, and probabilistic prioritized exploration).
