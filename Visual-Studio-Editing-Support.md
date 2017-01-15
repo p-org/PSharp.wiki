@@ -16,6 +16,7 @@ You will find the following instructions useful. We already follow these in the 
 
 - Allow the use of Intellisense in the C# world. You will even see types (such as events, machines, etc.) defined in the P# syntax.
 - If you make compilation errors in P# code, Visual Studio will flag it.
+- You can build directly from Visual Studio. No need to use `PSharpCompiler`.
 
 ## How to use
 
@@ -35,6 +36,6 @@ Mark “Build Action” for all .psharp files to PSharp. See image:
 
 ## To keep in mind
 
-1. You still have to use `PSharpCompiler` and `PSharpTester` as before for deployment and testing of your program. **Do not** use the executable produced by Visual Studio for deployment. The `PSharpCompiler` does additional rewriting of the C# code to ensure correct  semantics. The above feature is only to ease development.
+1. Do a debug build for producing the `dll`/`exe` for testing. A release build should also be fine, but we have never tested `PSharpTester` with a release `dll` before.
 2. If you edit a type in a .psharp file and save the file, it will not automatically show up in the C# world. You’ll need to hit build first (it is fine even if the whole project doesn’t build).
  
