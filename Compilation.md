@@ -16,3 +16,5 @@ To compile as a library (dll) use the option `/t:lib`.
 To compile for testing use the option `/t:test`.
 
 To see the available command line options use the option `/?`.
+
+Alternatively, one can follow the instructions [here](https://github.com/p-org/PSharp/wiki/Visual-Studio-Editing-Support) to build directly from Visual Studio.
