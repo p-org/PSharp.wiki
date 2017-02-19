@@ -6,7 +6,9 @@ The aim of this document is to discuss the design of `async`/`await` support in 
 ##Aim
 Provide support for `async`/`await` inside the P# runtime (so actions such as `Receive` become non-blocking), and expose `async` action handlers which the user can implement (to call user/library `async` methods or P# `async` methods such as `Receive`).
 
-##API changes
+##List of changes
+This is the list of current changes (both internal and API-wise).
+
 ###Async action handlers in P# machines
 In the original P#, action handlers in a P# machine could only be declared as `void`:
 ```c#
@@ -33,3 +35,6 @@ The `Receive` method of a P# machine has become `async`, so the user can `await`
 async Task<Event> Receive(params Type[] eventTypes) {}
 ```
 Internally, this is implemented by invoking `await` on a per-machine `TaskCompletionSource<Event>`. This completion source is set to complete whenever the machine receives an event of the waiting-to-receive type (or is synchronously set to completion if it already has such an event in the queue when `Receive` is invoked).
+
+###Asynchronous access to the event queue
+Various operations inside a P# machine require accessing the event queue, dequeuing an event and processing it. Because P# machine execute concurrently to each other, access to the event queue **must** be synchronised to avoid race conditions. In the original P#, this was implemented using a `lock` operation. To avoid blocking, monitor-based locking has been replaced with a `SemaphoreSlim` (https://msdn.microsoft.com/en-us/library/system.threading.semaphoreslim(v=vs.110).aspx), a lightweight semaphore that allows an `async` method to asynchronously wait on it by invoking `WaitAsync` (https://msdn.microsoft.com/en-us/library/hh462740(v=vs.110).aspx).
