@@ -6,8 +6,8 @@ The aim of this document is to discuss the design of `async`/`await` support in 
 ##Aim
 Provide support for `async`/`await` inside the P# runtime (so actions such as `Receive` become non-blocking), and expose `async` action handlers which the user can implement (to call user/library `async` methods or P# `async` methods such as `Receive`).
 
-##List of changes
-This is the list of current changes (both internal and API-wise).
+##API and runtime changes
+This is the list of changes in the current prototype.
 
 ###Async action handlers in P# machines
 In the original P#, action handlers in a P# machine could only be declared as `void`:
@@ -108,5 +108,7 @@ public static async Task Execute(IPSharpRuntime runtime)
 This could change back if we make `CreateMachineAsync` to become synchronous again. But I am a bit unsure about this point ... needs discussion.
 
 ##Testing
+
+I believe that the bug-finding runtime (and scheduler) works as it is (with some modifications here and there, but nothing major) as long as the user follows some rules:
 
 TODO
