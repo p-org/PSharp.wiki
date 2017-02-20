@@ -79,6 +79,14 @@ This might be an overkill for some cases, and we should consider using `System.C
 
 The same can potentially be done for `MachineFactory` which uses a `SemaphoreSlim` to synchronise access to a cache from machine types to cached constructors: https://github.com/p-org/PSharp/blob/async-wip/Libraries/Core/Library/MachineFactory.cs#L26
 
+###Removing TaskMap from production runtime
+I removed the dependency to `TaskMap` in the production runtime (the bug-finding runtime still needs it). I think Akash you also mentioned this in a previous discussion. In general, it allows us to have one less dictionary to maintain during production (which is great!). However, this requires to remove support for the following P# runtime APIs:
+```c#
+MachineId GetCurrentMachineId();
+async Task<Event> ReceiveEventAsync(params Type[] eventTypes);
+```
+These are mostly used from non-P# code. However, I think its fine to remove them, since the user can easily get around this (by e.g. passing the `MachineId` as parameter, providing a callback, etc).
+
 ###Other asynchronous APIs
 Currently, the following P# machine APIs: `CreateMachine`, `Send`, `Monitor` and `Pop` have become `async`.
 
@@ -98,3 +106,7 @@ public static async Task Execute(IPSharpRuntime runtime)
 }
 ```
 This could change back if we make `CreateMachineAsync` to become synchronous again. But I am a bit unsure about this point ... needs discussion.
+
+##Testing
+
+TODO
