@@ -109,6 +109,13 @@ This could change back if we make `CreateMachineAsync` to become synchronous aga
 
 ##Testing
 
-I believe that the bug-finding runtime (and scheduler) works as it is (with some modifications here and there, but nothing major) as long as the user follows some rules:
+I believe that the bug-finding runtime (and scheduler) works as it is (with some modifications here and there, but nothing major) as long as the user follows some rules (I might be missing some stuff):
 
-TODO
+- During bug-finding, every `async`/`await` has to execute synchronously. If not, the continuation after an `await` might execute natively on a `ThreadPool`. This would cause the P# bug-finding scheduler to fail, because it relies on matching `TaskId`s to `MachineID`s in order to serialize execution and control which machine from the set of enabled machines to execute next.
+- There is no synchronization by the user. All synchronization must be controlled by P#. Else we can get deadlocks in the bug-finding scheduler. This is directly related to the above point.
+- Never use `await(...).ConfigureAwait(false)` in user code, because this can cause the continuation from `await` to execute in a different synchronization context (outside the control of P#). More on this later.
+
+OK, the above can be a bit restricting. So how do we get around this?
+
+- Non-P# synchronization: there is no easy solution here, since we need to insert a `Schedule` call every time a machine blocks to take control of the interleaving and avoid a potential deadlock. There _might_ be a way to be able to intercept this by creating a custom P# synchronization context (and as long as the user does not explicitly escape this context).
+- Every `async`/`await` has to execute synchronously: I believe that the trick here is to implement a custom P# synchronization context. As long as the user does not escape this context, each `await` continuation will go through our context to be scheduled for execution (e.g. on a `ThreadPool`). At this stage, we intercept this and execute the continuation on a TPL `Task`. At the same time, we do some book keeping of which tasks belong to each machine and update the logic of the scheduler to be aware of this. Testing should occur as normally then.
