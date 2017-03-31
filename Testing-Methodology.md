@@ -40,8 +40,8 @@ The P# replayer can be used to deterministically reproduce and debug buggy execu
 ```
 .\PSharpReplayer.exe /test:${PSHARP_PROGRAM}.exe /replay:${SCHEDULE_TRACE}.schedule
 ```
-Where `${SCHEDULE_TRACE}}.schedule` is the buggy schedule trace (dumped by `PSharpTester.exe`).
+Where `${SCHEDULE_TRACE}}.schedule` is the trace dumped by `PSharpTester.exe`.
 
-You can attach the Visual Studio debugger on this buggy execution, to get the familiar VS debugging experience, by using `/break`. When using this flag, P# will automatically instrument a breakpoint when the bug is found. You can also insert your own breakpoints in the source code.
+You can attach the Visual Studio debugger on this trace, to get the familiar VS debugging experience, by using `/break`. When using this flag, P# will automatically instrument a breakpoint when the bug is found. You can also insert your own breakpoints in the source code as usual.
 
 To see the available command line options use the option `/?`.
