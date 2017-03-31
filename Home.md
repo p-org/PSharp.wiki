@@ -3,7 +3,6 @@
 - [Building P#](https://github.com/p-org/PSharp/wiki/Build-Instructions)
 - [Samples and Walkthroughs](https://github.com/p-org/PSharp/wiki/Samples-and-Walkthroughs)
 - [Visual Studio Editing Support](https://github.com/p-org/PSharp/wiki/Visual-Studio-Editing-Support)
-- [Contributing](https://github.com/p-org/PSharp/wiki/Contributing-Code)
 - FAQ
 
 # Features
@@ -23,3 +22,7 @@
 # Documents
 - [Manual](https://github.com/p-org/PSharp/blob/master/Docs/Manual/manual.pdf)  
 - [Publications](https://github.com/p-org/PSharp/wiki/Publications)
+
+# Contributing
+
+- [Contributing to the Project](https://github.com/p-org/PSharp/wiki/Contributing-Code)
