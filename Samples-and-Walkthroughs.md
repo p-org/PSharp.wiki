@@ -12,4 +12,4 @@ We provide a collection of samples that show how to use the P# framework to buil
 
 A good way to start is by reading the [manual](https://github.com/p-org/PSharp/blob/master/Docs/Manual/manual.pdf) (which is not feature complete yet, but please also feel free to contact the P# dev team with specific questions).
 
-Regarding the samples, you can probably start with the basic [PingPong](https://github.com/p-org/PSharp/tree/master/Samples/PSharpAsLibrary/PingPong) application, which is written using P# as a C# library. If you are feeling a bit adventurous, you might want to try the [PingPong](https://github.com/p-org/PSharp/tree/master/Samples/PSharpAsLanguage/PingPong) application, written in the high-level syntax of P#.
+Regarding the samples, you can read more [here](https://github.com/p-org/PSharp/tree/master/Samples).
