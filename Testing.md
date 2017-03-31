@@ -10,7 +10,7 @@ To invoke the tester use the following command:
 
 Where `${PSHARP_PROGRAM}` is the path to a P# executable (or library) that contains a method annotated with the `[Microsoft.PSharp.Test]` attribute. This method is the entry point to the test.
 
-When the P# tester starts testing the P# program, it will execute it from start to finish for a user-specified number of iterations. Each iteration is exploring a potentially different serialized schedule. If a bug is discovered, the P# tester will terminate and dump a reproducible trace (including a human readable version of it).
+When the P# tester starts testing the P# program, it will execute it from start to finish for a user-specified number of iterations. Each iteration is exploring a potentially different serialized schedule. If a bug is discovered, the P# tester will terminate and dump a reproducible trace (including a human readable version of it). To learn how to reproduce the trace and debug using Visual Studio read [here](https://github.com/p-org/PSharp/wiki/Bug-Reproduction).
 
 ## Testing Options
 
