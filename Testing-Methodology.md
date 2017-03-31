@@ -18,6 +18,8 @@ During testing, the P# tester executes a program from start to finish for a user
 
 Read [here](https://github.com/p-org/PSharp/wiki/Testing-Methodology#reproducing-and-debugging-traces) to learn how to reproduce traces and debug them using the Visual Studio IDE.
 
+## Test Entry Point
+
 ## Testing Options
 
 To see the **list of available command line options** use the flag `/?`. Note that there are many other (experimental) options, which are not shown yet in the help menu (e.g. because they are considered unstable or non-mainstream).
