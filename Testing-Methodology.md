@@ -37,12 +37,10 @@ To enable portfolio testing, you must run `PSharpTester.exe` in parallel (as spe
 ## Reproducing and Debugging Traces
 
 The P# replayer can be used to deterministically reproduce and debug buggy executions (found by `PSharpTester.exe`). To run the replayer use the following command:
-
 ```
-.\PSharpReplayer.exe /test:${DLL_PATH}\${DLL_NAME}.dll /replay:${SCHEDULE_TRACE_PATH}\${SCHEDULE_TRACE_NAME}.schedule
+.\PSharpReplayer.exe /test:${PSHARP_PROGRAM}.exe /replay:${SCHEDULE_TRACE}.schedule
 ```
-
-Where `${SCHEDULE_TRACE_PATH}` is the path to the buggy schedule trace (dumped by `PSharpTester.exe`) and `${SCHEDULE_TRACE_NAME}` is the name of the buggy schedule trace.
+Where `${SCHEDULE_TRACE}}.schedule` is the buggy schedule trace (dumped by `PSharpTester.exe`).
 
 You can attach the Visual Studio debugger on this buggy execution, to get the familiar VS debugging experience, by using `/break`. When using this flag, P# will automatically instrument a breakpoint when the bug is found. You can also insert your own breakpoints in the source code.
 
