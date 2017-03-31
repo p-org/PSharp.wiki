@@ -25,4 +25,4 @@
 
 # Contributing
 
-- [Contributing to the Project](https://github.com/p-org/PSharp/wiki/Contributing-Code)
+- [Contribution Guide](https://github.com/p-org/PSharp/wiki/Contributing-Code)
