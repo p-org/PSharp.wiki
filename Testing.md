@@ -16,7 +16,7 @@ Because of the above capabilities, the P# tester is capable to quickly discover 
 
 During testing, the P# tester executes a program from start to finish for a user-specified number of testing iterations. During each iteration, the tester is exploring a potentially different serialized execution path. If a bug is discovered, the tester will terminate and dump a reproducible trace (including a human readable version of it).
 
-Read [here](https://github.com/p-org/PSharp/wiki/Bug-Reproduction) to learn how to reproduce traces and debug using the Visual Studio IDE.
+Read [here](https://github.com/p-org/PSharp/wiki/Bug-Reproduction) to learn how to reproduce traces and debug them using the Visual Studio IDE.
 
 ## Testing Options
 
