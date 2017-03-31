@@ -12,7 +12,7 @@ Where `${PSHARP_PROGRAM}` is the path to a P# executable (or library) that conta
 
 When the P# tester starts testing the P# program, it will execute it from start to finish for a user-specified number of iterations. Each iteration is exploring a potentially different serialized schedule. If a bug is discovered, the P# tester will terminate and dump a reproducible trace (including a human readable version of it).
 
-To learn how to reproduce traces and debug using the Visual Studio IDE read [here](https://github.com/p-org/PSharp/wiki/Bug-Reproduction).
+Read [here](https://github.com/p-org/PSharp/wiki/Bug-Reproduction) to learn how to reproduce traces and debug using the Visual Studio IDE.
 
 ## Testing Options
 
