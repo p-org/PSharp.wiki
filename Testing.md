@@ -10,6 +10,8 @@ To invoke the tester use the following command:
 
 Where `${PSHARP_PROGRAM}` is the path to a P# executable (or library) that contains a method annotated with the `[Microsoft.PSharp.Test]` attribute. This method is the entry point to the test.
 
+When the P# tester starts testing the P# program, it will execute it from start to finish for a large (user-specified) number of iterations. Each iteration is exploring a potentially different serialized schedule. If a bug is discovered, the P# tester will terminate and dump a reproducible trace (including a human readable version of it).
+
 ## Testing Options
 
 To see the **list of available command line options** use the flag `/?`. Note that there are many other (experimental) options, which are not shown yet in the help menu (e.g. because they are considered unstable or non-mainstream).
