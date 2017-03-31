@@ -15,11 +15,11 @@
 [P# Trace Viewer](https://github.com/p-org/PSharp/wiki/Trace-Viewing)  
 [P# Race Detector](https://github.com/p-org/PSharp/wiki/Race-Detection)
 
-## Contributing
-
-[Contributing Code](https://github.com/p-org/PSharp/wiki/Contributing-Code)
-
 ## Documents
 
 [Manual](https://github.com/p-org/PSharp/blob/master/Docs/Manual/manual.pdf)  
 [Publications](https://github.com/p-org/PSharp/wiki/Publications)
+
+## Contributing
+
+[Contribution Guide](https://github.com/p-org/PSharp/wiki/Contributing-Code)
