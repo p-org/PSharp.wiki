@@ -1,16 +1,20 @@
 # P# Tester
 
-The P# tester can be used to **systematically test** a P# program to find **safety** and **liveness property violations** (specified by the user). The P# tester achieves this by serializing the execution of an asynchronous P# program, taking control of the underlying machine scheduler and exploring interleavings.
+The P# tester can be used to **systematically test** a P# program to find **safety** and **liveness property violations** (specified by the user).
 
 To invoke the tester use the following command:
-
 ```
 .\PSharpTester.exe /test:${PSHARP_PROGRAM}.exe
 ```
-
 Where `${PSHARP_PROGRAM}` is the path to a P# executable (or library) that contains a method annotated with the `[Microsoft.PSharp.Test]` attribute. This method is the entry point to the test.
 
-When the P# tester starts testing the P# program, it will execute it from start to finish for a user-specified number of iterations. Each iteration is exploring a potentially different serialized schedule. If a bug is discovered, the P# tester will terminate and dump a reproducible trace (including a human readable version of it).
+## Controlled, Serialized and Reproducible Testing
+
+In its essence, the P# tester works as follows: it (1) **serializes** the execution of an asynchronous P# program, (2) **takes control** of the underlying machine/task scheduler and any declared sources of non-determinism in the program (e.g. timers), and (3) **explores** scheduling decisions and non-deterministic choices to trigger bugs.
+
+Because of the above capabilities, the P# tester is capable to quickly discover bugs that would be very hard to discover using traditional testing techniques.
+
+During testing, the P# tester executes a program from start to finish for a user-specified number of testing iterations. During each iteration, the tester is exploring a potentially different serialized execution path. If a bug is discovered, the tester will terminate and dump a reproducible trace (including a human readable version of it).
 
 Read [here](https://github.com/p-org/PSharp/wiki/Bug-Reproduction) to learn how to reproduce traces and debug using the Visual Studio IDE.
 
