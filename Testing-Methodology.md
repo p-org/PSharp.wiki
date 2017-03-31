@@ -20,6 +20,19 @@ Read [here](https://github.com/p-org/PSharp/wiki/Testing-Methodology#reproducing
 
 ## Test Entry Point
 
+A P# test method can be declared as follows:
+```c#
+[Microsoft.PSharp.Test]
+public static void Execute(PSharpRuntime runtime)
+{
+  runtime.RegisterMonitor(typeof(SomeMonitor));
+  runtime.CreateMachine(typeof(SomeMachine));
+}
+```
+This method acts as the entry point to each testing iteration. Note that the P# tester will internally create a special `TestHarnessMachine` P# machine (not exposed to the user), which invokes the test method and executes it. This allows us to capture and report any errors that occur outside the scope of a user machine (e.g. before the very first machine is created).
+
+Note that similar to unit-testing, static state should be avoided (or appropriately reset) during testing with the P# tester (since each iteration does not run in isolation).
+
 ## Testing Options
 
 To see the **list of available command line options** use the flag `/?`. Note that there are many other (experimental) options, which are not shown yet in the help menu (e.g. because they are considered unstable or non-mainstream).
