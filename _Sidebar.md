@@ -7,7 +7,6 @@
 ## Tools
 
 [P# Compiler](https://github.com/p-org/PSharp/wiki/Compilation)   
-[P# Replayer/Debugger](https://github.com/p-org/PSharp/wiki/Bug-Reproduction)  
 [P# Trace Viewer](https://github.com/p-org/PSharp/wiki/Trace-Viewing)  
 [P# Race Detector](https://github.com/p-org/PSharp/wiki/Race-Detection)
 
