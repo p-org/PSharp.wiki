@@ -6,7 +6,7 @@ To invoke the tester use the following command:
 ```
 .\PSharpTester.exe /test:${PSHARP_PROGRAM}.exe
 ```
-Where `${PSHARP_PROGRAM}` is the path to a P# executable (or library) that contains a method annotated with the `[Microsoft.PSharp.Test]` attribute. This method is the entry point to the test.
+Where `${PSHARP_PROGRAM}` is the path to a P# executable (or library) that contains a method annotated with the `[Microsoft.PSharp.Test]` attribute. This method is the entry point to the test. Read more [here](https://github.com/p-org/PSharp/wiki/Testing-Methodology#test-entry-point).
 
 ## Controlled, Serialized and Reproducible Testing
 
@@ -31,7 +31,7 @@ public static void Execute(PSharpRuntime runtime)
 ```
 This method acts as the entry point to each testing iteration. Note that the P# tester will internally create a special `TestHarnessMachine` P# machine (not exposed to the user), which invokes the test method and executes it. This allows us to capture and report any errors that occur outside the scope of a user machine (e.g. before the very first machine is created). You may notice that the first two lines in a trace correspond to this root machine, but you can safely disregard them.
 
-Note that similar to unit-testing, static state should be avoided (or appropriately reset) during testing with the P# tester (since each iteration does not run in isolation).
+Note that similar to unit-testing, static state should be appropriately reset during testing with the P# tester, since iterations run in shared memory. However, [parallel instances of the tester](https://github.com/p-org/PSharp/wiki/Testing-Methodology#parallel-and-portfolio-testing) run in separate processes, which provides isolation.
 
 ## Testing Options
 
