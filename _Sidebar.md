@@ -7,7 +7,8 @@
 
 [Testing and Debugging](https://github.com/p-org/PSharp/wiki/Testing-Methodology)  
 [Code Coverage and Visualization](https://github.com/p-org/PSharp/wiki/P%23-Code-Coverage-and-Visualization)  
-[Liveness Checking](https://github.com/p-org/PSharp/wiki/Effectively-Checking-Liveness-Properties)
+[Liveness Checking](https://github.com/p-org/PSharp/wiki/Effectively-Checking-Liveness-Properties)  
+[Logging](https://github.com/p-org/PSharp/wiki/Logging)
 
 ## Tools
 
