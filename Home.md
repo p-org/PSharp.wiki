@@ -9,6 +9,7 @@
 - [Testing P# Programs and Reproducing Bugs](https://github.com/p-org/PSharp/wiki/Testing-Methodology)
 - [Code Coverage and Visualization](https://github.com/p-org/PSharp/wiki/P%23-Code-Coverage-and-Visualization)
 - [Effectively Checking Liveness Properties](https://github.com/p-org/PSharp/wiki/Effectively-Checking-Liveness-Properties)
+- [Logging](https://github.com/p-org/PSharp/wiki/Logging)
 
 # Tools
 - [P# Compiler](https://github.com/p-org/PSharp/wiki/Compilation)
