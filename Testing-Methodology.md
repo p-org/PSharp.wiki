@@ -29,7 +29,7 @@ public static void Execute(PSharpRuntime runtime)
   runtime.CreateMachine(typeof(SomeMachine));
 }
 ```
-This method acts as the entry point to each testing iteration. Note that the P# tester will internally create a special `TestHarnessMachine` P# machine (not exposed to the user), which invokes the test method and executes it. This allows us to capture and report any errors that occur outside the scope of a user machine (e.g. before the very first machine is created). You may notice that the first two lines in a trace correspond to this root machine, but you can safely disregard them.
+This method acts as the entry point to each testing iteration. Note that the P# tester will internally create a special `TestHarnessMachine` P# machine (not exposed to the user), which invokes the test method and executes it. This allows us to capture and report any errors that occur outside the scope of a user machine (e.g. before the very first machine is created).
 
 Note that similar to unit-testing, static state should be appropriately reset during testing with the P# tester, since iterations run in shared memory. However, [parallel instances of the tester](https://github.com/p-org/PSharp/wiki/Testing-Methodology#parallel-and-portfolio-testing) run in separate processes, which provides isolation.
 
