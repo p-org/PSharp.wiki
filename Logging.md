@@ -31,4 +31,4 @@ To remove the installed logger, and replace it with the default runtime one, cal
 void RemoveLogger();
 ```
 
-Note that `SetLogger` and `RemoveLogger` are _not_ calling `Dispose` on the logger. This must be called explicitly by the user. This is done so that the user can still access and use the logger after removing it from the runtime.
+Note that `SetLogger` and `RemoveLogger` are _not_ calling `Dispose` on the logger. This must be called explicitly by the user. This allows the logger to be accessed and used after being removed from the P# runtime.
