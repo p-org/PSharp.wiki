@@ -86,6 +86,12 @@ on e do async { ... await ... }
 ```
 Annotating an anonymous action handler with the `async` keyword allows us to generate an action (during rewriting) that is declared as `async Task`.
 
+We also need to support the new `async` `receive` statement:
+```c#
+receive(...); // before
+await receive(...); // now
+```
+
 ## Implemented only in the async-wip branch
 
 ### Fire and forget
