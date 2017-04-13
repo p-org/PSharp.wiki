@@ -1,7 +1,7 @@
 Async/Await Support in P#
 =========================
 
-The aim of this document is to discuss the design of `async`/`await` support in P#, as well as various implementation details. This feature is being prototyped in the `async-wip` branch.
+The aim of this document is to discuss the design of `async`/`await` support in P#, as well as various implementation details. This feature is being prototyped in the `async-await` branch.
 
 ## Aim
 Provide support for `async`/`await` inside the P# runtime (so actions such as `Receive` become non-blocking), and expose `async` action handlers which the user can implement (to call user/library `async` methods or P# `async` methods such as `Receive`).
@@ -50,6 +50,44 @@ finally
 }
 ```
 
+## Testing
+
+I believe that the bug-finding runtime (and scheduler) works as it is (with some modifications here and there, but nothing major) as long as the user follows some rules (I might be missing some stuff):
+
+- During bug-finding, every `async`/`await` has to execute synchronously. If not, the continuation after an `await` might execute natively on a `ThreadPool`. This would cause the P# bug-finding scheduler to fail, because it relies on matching `TaskId`s to `MachineID`s in order to serialize execution and control which machine from the set of enabled machines to execute next.
+- There is no synchronization by the user. All synchronization must be controlled by P#. Else we can get deadlocks in the bug-finding scheduler. This is directly related to the above point.
+- Never use `await(...).ConfigureAwait(false)` in user code, because this can cause the continuation from `await` to execute in a different synchronization context (outside the control of P#). More on this later.
+
+OK, the above can be a bit restricting. So how do we get around this?
+
+- Non-P# synchronization: there is no easy solution here, since we need to insert a `Schedule` call every time a machine blocks to take control of the interleaving and avoid a potential deadlock. There _might_ be a way to be able to intercept this by creating a custom P# synchronization context (and as long as the user does not explicitly escape this context).
+- Every `async`/`await` has to execute synchronously: I believe that the trick here is to implement a custom P# synchronization context. As long as the user does not escape this context, each `await` continuation will go through our context to be scheduled for execution (e.g. on a `ThreadPool`). At this stage, we intercept this and execute the continuation on a TPL `Task`. At the same time, we do some book keeping of which tasks belong to each machine and update the logic of the scheduler to be aware of this. Testing should occur as normally then.
+
+## P# Syntax
+
+In the original P#, action handlers in a P# machine could only be declared as follows using the high-level syntax:
+```c#
+on e do foo;
+void foo() { ... }
+```
+Now, action handlers can be _optionally_ declared as `async`:
+```c#
+on e do foo;
+async Task foo() { ... await ... }
+```
+
+Before, anonymous action handlers could only be declared as follows:
+```c#
+on e do { ... }
+```
+Now, anonymous action handlers can be _optionally_ declared as `async`:
+```c#
+on e do async { ... await ... }
+```
+Annotating an anonymous action handler with the `async` keyword allows us to generate an action (during rewriting) that is declared as `async Task`.
+
+## Implemented only in the async-wip branch
+
 ### Fire and forget
 Whenever a new machine is created using `CreateMachine` or an event is being send and no event handler is available (because the task naturally terminated due to an empty queue), a new asynchronous event handler is being spawned in a fire-and-forget fashion:
 ```c#
@@ -87,7 +125,7 @@ async Task<Event> ReceiveEventAsync(params Type[] eventTypes);
 ```
 These are mostly used from non-P# code. However, I think its fine to remove them, since the user can easily get around this (by e.g. passing the `MachineId` as parameter, providing a callback, etc).
 
-###Other asynchronous APIs
+### Other asynchronous APIs
 Currently, the following P# machine APIs: `CreateMachine`, `Send`, `Monitor` and `Pop` have become `async`.
 
 This is a bit counter-intuitive because (1) the user expectation for `CreateMachine` and `Send` is that they are already asynchronous (the P# runtime provides this) and (2) because `Monitor` and `Pop` must execute synchronously. I do not particularly like this design, but I exposed these methods as `async` because they are internally either awaiting a resource (e.g. the input queue) or awaiting another async method to complete (e.g. execute the `OnExit` action in the case of `Pop`). Using `async`/`await` in the code is like a virus, it propagates everywhere :-)
@@ -106,39 +144,3 @@ public static async Task Execute(IPSharpRuntime runtime)
 }
 ```
 This could change back if we make `CreateMachineAsync` to become synchronous again. But I am a bit unsure about this point ... needs discussion.
-
-## Testing
-
-I believe that the bug-finding runtime (and scheduler) works as it is (with some modifications here and there, but nothing major) as long as the user follows some rules (I might be missing some stuff):
-
-- During bug-finding, every `async`/`await` has to execute synchronously. If not, the continuation after an `await` might execute natively on a `ThreadPool`. This would cause the P# bug-finding scheduler to fail, because it relies on matching `TaskId`s to `MachineID`s in order to serialize execution and control which machine from the set of enabled machines to execute next.
-- There is no synchronization by the user. All synchronization must be controlled by P#. Else we can get deadlocks in the bug-finding scheduler. This is directly related to the above point.
-- Never use `await(...).ConfigureAwait(false)` in user code, because this can cause the continuation from `await` to execute in a different synchronization context (outside the control of P#). More on this later.
-
-OK, the above can be a bit restricting. So how do we get around this?
-
-- Non-P# synchronization: there is no easy solution here, since we need to insert a `Schedule` call every time a machine blocks to take control of the interleaving and avoid a potential deadlock. There _might_ be a way to be able to intercept this by creating a custom P# synchronization context (and as long as the user does not explicitly escape this context).
-- Every `async`/`await` has to execute synchronously: I believe that the trick here is to implement a custom P# synchronization context. As long as the user does not escape this context, each `await` continuation will go through our context to be scheduled for execution (e.g. on a `ThreadPool`). At this stage, we intercept this and execute the continuation on a TPL `Task`. At the same time, we do some book keeping of which tasks belong to each machine and update the logic of the scheduler to be aware of this. Testing should occur as normally then.
-
-## P# Syntax
-
-In the original P#, action handlers in a P# machine could only be declared as follows using the high-level syntax:
-```c#
-on e do foo;
-void foo() { ... }
-```
-Now, action handlers can be _optionally_ declared as `async`:
-```c#
-on e do foo;
-async Task foo() { ... await ... }
-```
-
-Before, anonymous action handlers could only be declared as follows:
-```c#
-on e do { ... }
-```
-Now, anonymous action handlers can be _optionally_ declared as `async`:
-```c#
-on e do async { ... await ... }
-```
-Annotating an anonymous action handler with the `async` keyword allows us to generate an action (during rewriting) that is declared as `async Task`.
