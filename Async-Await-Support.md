@@ -119,3 +119,26 @@ OK, the above can be a bit restricting. So how do we get around this?
 
 - Non-P# synchronization: there is no easy solution here, since we need to insert a `Schedule` call every time a machine blocks to take control of the interleaving and avoid a potential deadlock. There _might_ be a way to be able to intercept this by creating a custom P# synchronization context (and as long as the user does not explicitly escape this context).
 - Every `async`/`await` has to execute synchronously: I believe that the trick here is to implement a custom P# synchronization context. As long as the user does not escape this context, each `await` continuation will go through our context to be scheduled for execution (e.g. on a `ThreadPool`). At this stage, we intercept this and execute the continuation on a TPL `Task`. At the same time, we do some book keeping of which tasks belong to each machine and update the logic of the scheduler to be aware of this. Testing should occur as normally then.
+
+## P# Syntax
+
+In the original P#, action handlers in a P# machine could only be declared as follows using the high-level syntax:
+```c#
+on e do foo;
+void foo() { ... }
+```
+Now, action handlers can be _optionally_ declared as `async`:
+```c#
+on e do foo;
+async Task foo() { ... await ... }
+```
+
+Before, anonymous action handlers could only be declared as follows:
+```c#
+on e do { ... }
+```
+Now, anonymous action handlers can be _optionally_ declared as `async`:
+```c#
+on e do async { ... await ... }
+```
+Annotating an anonymous action handler with the `async` keyword allows us to generate an action (during rewriting) that is declared as `async Task`.
