@@ -1,0 +1,1 @@
+The P# Batch Tester uses a cloud service (Azure Batch Service) to parallelize the execution of `PSharpTester` on the cloud. Use this service to run your heavy tests with millions of iterations. It is available as a nuget. Learn more on the [wiki](https://github.com/p-org/PSharpBatchTesting).
