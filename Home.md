@@ -15,6 +15,7 @@
 - [P# Compiler](https://github.com/p-org/PSharp/wiki/Compilation)
 - [P# Trace Viewer](https://github.com/p-org/PSharp/wiki/Trace-Viewing)
 - [P# Race Detector](https://github.com/p-org/PSharp/wiki/Race-Detection)
+- [P# Batch Tester](https://github.com/p-org/PSharpBatchTesting)
 
 # Applications
 - [Testing Azure Service Fabric Applications](https://github.com/p-org/PSharpModels)
