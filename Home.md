@@ -10,7 +10,6 @@
 - [Code Coverage and Visualization](https://github.com/p-org/PSharp/wiki/P%23-Code-Coverage-and-Visualization)
 - [Effectively Checking Liveness Properties](https://github.com/p-org/PSharp/wiki/Effectively-Checking-Liveness-Properties)
 - [Logging](https://github.com/p-org/PSharp/wiki/Logging)
-- [Async Await Support](https://github.com/p-org/PSharp/wiki/Async-Await-Support)
 
 # Tools
 - [P# Compiler](https://github.com/p-org/PSharp/wiki/Compilation)
