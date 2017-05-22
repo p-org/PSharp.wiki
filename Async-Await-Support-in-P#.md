@@ -11,9 +11,7 @@ Internally, this is implemented by invoking `await` on a per-machine `TaskComple
 ## Async action handlers in machines
 Action handlers in a P# machine can either be `void`:
 ```c#
-void Foo() {
-  this.Bar();
-}
+void Foo() { ... }
 ```
 Or `async`:
 ```c#
