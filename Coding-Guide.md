@@ -3,10 +3,9 @@ There are two approaches to write a P# program:
 - Use P# as a C# library (see an example [here](https://github.com/p-org/PSharp/blob/master/Samples/PingPong/PingPong.PSharpLibrary/Server.cs))
 - Use the high-level syntax of P# (see an example [here](https://github.com/p-org/PSharp/blob/master/Samples/PingPong/PingPong.PSharpLanguage/Server.psharp))
 
-In this guide, we will show how to write a program using the high-level P# syntax, but the same principles apply when using P# as a C# library.
+In this guide, we will show how to write a program using the high-level P# syntax, but the same principles apply when using P# as a C# library (we show the example program using the P# library below).
 
 ## Basic features of a P# program
-
 A P# program is a collection of `event` and `machine` declarations and, optionally, other top-level C# declarations, such as `class` and `struct`. All top-level declarations must be declared inside a `namespace`, as in C#. If someone uses the P# high-level syntax, then events and machines must be declared inside a `.psharp` file, while C# top-level declarations must be declared in a `.cs` file. On the other hand, if someone uses P# as a C# library, all the code must be written inside a `.cs` file.
 
 State machines are first-class citizens of the P# language and can be declared in the following way:
@@ -94,7 +93,6 @@ The declaration `defer Ping` indicates that the `Ping` event should not be deque
 P# also supports specifying invariants (i.e. assertions) on the local state of a machine. The developer can achieve this by using the `assert` statement, which accepts as input a predicate that must always hold in that specific program point, e.g. `assert(k == 0)`, which holds if the integer `k` equals to `0`.
 
 ## A Simple Example Program
-
 The following P# program shows a `Client` machine and a `Server` machine that communicate asynchronously by exchanging `Ping` and `Pong` events:
 ```
 namespace PingPong {
@@ -170,3 +168,100 @@ After the `Server` machine has initialized, the P# runtime executes the `entry` 
 `Unit`. As mentioned earlier, when a machine calls `raise`, it bypasses the queue and first handles the raised event. In this case, the `Server` machine handles `Unit` by transitioning to the `Active` state.
 
 `Client` starts executing (asynchronously) when it is created by `Server`. The `Client` machine stores the received payload (which is a reference to the `Server` machine) in the `server` field, and then raises `Unit` to transition to the `Active` state. In the new state, `Client` calls the `SendPing` method to send a `Ping` event to `Server`. In turn, the `Server` machine dequeues `Ping` and handles it by sending a `Pong` event to `Client`, which subsequently responds by sending a new `Ping` event to `Server`. This asynchronous exchange of `Ping` and `Pong` events continues indefinitely.
+
+## Entry point to a P# program
+Because P# is built on top of the C# language, the entry point of a P# program (i.e. the first machine that the P# runtime will instantiate and execute) must be explicitly declared inside a host C# program (typically in the `Main` method), as follows:
+```c#
+using Microsoft.PSharp;
+public class HostProgram {
+  static void Main(string[] args) {
+    PSharpRuntime.Create().CreateMachine(typeof(Server));
+    Console.ReadLine();
+  }
+}
+```
+
+\noindent
+The developer must first import the P# runtime library (`Microsoft.PSharp.dll`), then create a `PSharpRuntime` instance, and finally invoke the `CreateMachine` runtime method to instantiate the first P# machine (`Server` in the above example).
+
+The `CreateMachine` method is part of the .NET interoperability API (a set of methods for calling P# from native C# code) that is exposed by `PSharpRuntime`. This method accepts as a parameter the type of the machine to be instantiated, and returns an object of the `MachineId` type, which contains a reference to the created P# machine. Because `CreateMachine` is an asynchronous method, we call the `Console.ReadLine` method, which pauses the main thread until a console input has been given, so that the host C# program does not exit prematurely.
+
+The `PSharpRuntime` .NET interoperability API also provides the `SendEvent` method for sending events to a P# machine from native C#. This method accepts as parameters an object of type `MachineId`, an event and an optional payload. Although the developer has to use `CreateMachine` and `SendEvent` to call P# code from native C#, the opposite is straightforward, as it only requires accessing a C# object from P# code.
+
+## Using P# as a C# library
+The above example can be written using P# as a C# library as follows:
+```c#
+using System;
+using Microsoft.PSharp;
+
+namespace PingPong {
+  class Unit : Event { }
+  class Ping : Event { }
+  class Pong : Event { }
+  
+  class Config : Event {
+    public MachineId Target;
+    public Config(MachineId target) : base() {
+      this.Target = target;
+    }
+  }
+  
+  class Server : Machine {
+    MachineId Client;
+    
+    [Start]
+    [OnEntry(nameof(InitOnEntry))]
+    [OnEventGotoState(typeof(Unit), typeof(Active))]
+    class Init : MachineState { }
+    
+    void InitOnEntry() {
+      this.Client = this.CreateMachine(typeof(Client));
+      this.Send(this.Client, new Config(this));
+      this.Raise(new Unit());
+    }
+    
+    [OnEventDoAction(typeof(Pong), nameof(SendPing))]
+    class Active : MachineState {
+      protected override void OnEntry() {
+        (this.Machine as Server).SendPing();
+      }
+    }
+    
+    void SendPing() {
+      this.Send(this.Client, new Ping());
+    }
+  }
+  
+  class Client : Machine {
+    MachineId Server;
+    
+    [Start]
+    [OnEventGotoState(typeof(Unit), typeof(Active))]
+    [OnEventDoAction(typeof(Config), nameof(Configure))]
+    class Init : MachineState { }
+    
+    void Configure() {
+      this.Server = (this.ReceivedEvent as Config).Trigger;
+      this.Raise(new Unit());
+    }
+    
+    [OnEventDoAction(typeof(Ping), nameof(SendPong))]
+    class Active : MachineState { }
+    
+    void SendPong() {
+      this.Send(this.Server, new Pong());
+    }
+  }
+  
+  public class Program {
+    static void Main(string[] args) {
+      PSharpRuntime.CreateMachine(typeof(Server));
+      Console.ReadLine();
+    }
+  }
+}
+```
+
+The programmer can use P# as a library by importing the `Microsoft.PSharp.dll` library. A P# machine can be declared by creating a C# `class` that inherits from the type `Machine` (provided by the P# library). A state can be declared by creating a `class` that inherits from the type `MachineState`. This state class must be nested inside a machine class (no other class besides a state can be nested inside a machine class). The start state can be declared using the `[Start]` attribute.
+
+A state transition can be declared using the `[OnEventGotoState(...)]` attribute, where the first argument of the attribute is the type of the received event and the second argument is the type of the target state. An optional third argument, is a string that denotes the name of the method to be executed after exiting the state and before entering the new state. Likewise, an action handler can be declared using the `[OnEventDoAction(...)]` attribute, where the first argument of the attribute is the type of the received event and the second argument is the name of the action to be executed. All P# statements (e.g. `send` and `raise`) are exposed as method calls of the `Machine` and `MachineState` classes.
