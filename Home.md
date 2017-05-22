@@ -1,7 +1,7 @@
 # Getting started
 - [Project Overview](https://github.com/p-org/PSharp/wiki/Project-Overview)
 - [Building P#](https://github.com/p-org/PSharp/wiki/Build-Instructions)
-- [Samples and Walkthroughs](https://github.com/p-org/PSharp/wiki/Samples-and-Walkthroughs)
+- [Guide and Samples](https://github.com/p-org/PSharp/wiki/Walkthrough-and-Samples)
 - [Visual Studio Editing Support](https://github.com/p-org/PSharp/wiki/Visual-Studio-Editing-Support)
 - FAQ
 
