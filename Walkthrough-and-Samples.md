@@ -283,7 +283,7 @@ In order to terminate a P# machine explicitly, it must dequeue a special event n
 
 ### Modeling system components using P#
 
-![](https://github.com/p-org/PSharp/blob/master/Docs/Manual/figures/example_code.pdf)
+![](https://github.com/p-org/PSharp/blob/master/Docs/Figures/Manual/example_code.png)
 
 The above figure presents the pseudocode of a simple distributed storage system that was contrived for the purposes of explaining our P# testing methodology. The system consists of a client, a server and three storage nodes (SNs). The client sends the server a `ClientReq` message that contains data to be replicated (`DataToReplicate`), and then waits to get an acknowledgement (by calling the `receive` method) before sending the next request. When the server receives `ClientReq`, it first stores the data locally (in the `Data` field), and then broadcasts a `ReplReq` message to all SNs. When an SN receives `ReplReq`, it handles the message by storing the received data locally (by calling the `store` method). Each SN has a timer installed, which sends periodic `Timeout` messages. Upon receiving `Timeout`, an SN sends a `Sync` message to the server that contains the storage log. The server handles the `Sync` message by calling the `isUpToDate` method to check if the SN log is up-to-date. If it is not, the server sends a repeat `ReplReq` message to the outdated SN. If the SN log is up-to-date, then the server increments a replica counter by one. Finally, when there are three replicas available, the server sends an `Ack` message to the client.
 
@@ -291,7 +291,7 @@ There are two bugs in this example. The first bug is that the server does not ke
 
 The following figure illustrates a test harness that can find the above two bugs.
 
-![](https://github.com/p-org/PSharp/blob/master/Docs/Manual/figures/example.pdf)
+![](https://github.com/p-org/PSharp/blob/master/Docs/Figures/Manual/example_harness.png)
 
 Each box in the figure represents a concurrently running P# machine, while an arrow represents an event being sent from one machine to another. We use three kinds of boxes: (i) a box with rounded corners and thick border denotes a real component wrapped inside a P# machine; (ii) a box with thin border denotes a modelled component; and (iii) a box with dashed border denotes a special P# machine used for safety or liveness checking (see below).
 
