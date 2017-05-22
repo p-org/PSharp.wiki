@@ -1,7 +1,7 @@
 [Home](https://github.com/p-org/PSharp/wiki)  
 [Project Overview](https://github.com/p-org/PSharp/wiki/Project-Overview)  
 [Build Instructions](https://github.com/p-org/PSharp/wiki/Build-Instructions)  
-[Guide & Samples](https://github.com/p-org/PSharp/wiki/Samples-and-Walkthroughs)
+[Guide & Samples](https://github.com/p-org/PSharp/wiki/Walkthrough-and-Samples)
 
 ## Features
 
