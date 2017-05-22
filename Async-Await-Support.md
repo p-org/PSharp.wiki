@@ -1,28 +1,30 @@
 Async/Await Support in P#
 =========================
 
-The aim of this document is to discuss the design of `async`/`await` support in P#, as well as various implementation details. This feature is being prototyped in the `async-await` branch.
+P# supports the use of `async`/`await` style programming that is now mainstream in C# programs. This document outlines P#'s support as well as coding guidelines while using `async`/`await` code.
 
-## Aim
-Provide support for `async`/`await` inside the P# runtime (so actions such as `Receive` become non-blocking), and expose `async` action handlers which the user can implement (to call user/library `async` methods or P# `async` methods such as `Receive`).
+## Async APIs
 
-## API and runtime changes
-This is the list of changes in the current prototype.
+Some of the P# runtime APIs are awaitable to make them non-blocking operations. Most notable of these APIs is `Receive`:
+```c#
+async Task<Event> Receive(params Type[] eventTypes) {}
+```
+Internally, this is implemented by invoking `await` on a per-machine `TaskCompletionSource<Event>`. This completion source is set to complete whenever the machine receives an event of the waiting-to-receive type (or is synchronously set to completion if it already has such an event in the queue when `Receive` is invoked).
 
-### Async action handlers in P# machines
-In the original P#, action handlers in a P# machine could only be declared as `void`:
+## Async action handlers in machines
+Action handlers in a P# machine can either be `void`:
 ```c#
 void Foo() {
   this.Bar();
 }
 ```
-Now, action handlers can be _optionally_ declared as `async`:
+Or `async`:
 ```c#
 async Task Foo() { ... }
 ```
 P# async action handlers can only return a `Task` (neither `void` nor `Task<T>` is allowed). Return type `void` is not allowed because exceptions are not propagated to the caller (and its necessary for P# to be able to catch exceptions in user code!), whereas `Task<T>` is not allowed for the same reason that original action handlers can only be `void`.
 
-The main purpose of the new async action handlers is to allow the user to invoke `async` methods and `await` on them to enable non-blocking asynchronous execution:
+The main purpose of the new async action handlers is to allow the user to invoke `async` methods and `await` on them to enable non-blocking asynchronous execution of a machine:
 ```c#
 async Task Foo() {
   await this.Receive(typeof(SomeEvent));
@@ -30,11 +32,6 @@ async Task Foo() {
 ```
 
 ### Non-blocking receive
-The `Receive` method of a P# machine has become `async`, so the user can `await` on it without blocking:
-```c#
-async Task<Event> Receive(params Type[] eventTypes) {}
-```
-Internally, this is implemented by invoking `await` on a per-machine `TaskCompletionSource<Event>`. This completion source is set to complete whenever the machine receives an event of the waiting-to-receive type (or is synchronously set to completion if it already has such an event in the queue when `Receive` is invoked).
 
 ### Asynchronous access to the event queue
 Various operations inside a P# machine require accessing the event queue, dequeuing an event and processing it. Because P# machine execute concurrently to each other, access to the event queue **must** be synchronised to avoid race conditions. In the original P#, this was implemented using a `lock` operation. To _avoid_ blocking, monitor-based locking has been replaced with a `SemaphoreSlim` (see [msdn](https://msdn.microsoft.com/en-us/library/system.threading.semaphoreslim(v=vs.110).aspx)), a lightweight semaphore that allows an `async` method to asynchronously wait on it by invoking `WaitAsync` (see [msdn](https://msdn.microsoft.com/en-us/library/hh462740(v=vs.110).aspx)).
