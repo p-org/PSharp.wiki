@@ -1,7 +1,16 @@
-# Writing asynchronous programs using P#
-There are two approaches to write a P# program:
-- Use P# as a C# library (see an example [here](https://github.com/p-org/PSharp/blob/master/Samples/PingPong/PingPong.PSharpLibrary/Server.cs))
-- Use the high-level syntax of P# (see an example [here](https://github.com/p-org/PSharp/blob/master/Samples/PingPong/PingPong.PSharpLanguage/Server.psharp))
+# The P# Programming Guide
+
+P# is built on top of the [Roslyn](https://github.com/dotnet/roslyn) compiler and provides new C# language primitives (which are largely based on Microsoft's [P](https://github.com/p-org/P) programming language) for creating machines, sending events from one machine to another, and writing assertions about system properties.
+
+Each machine has an input queue, states, state transitions, event handlers, fields and methods. Machines run concurrently with each other, each executing an event handling loop that dequeues an event from the input queue and handles it by executing a sequence of operations. Each operation might update a field, create a new machine, or send an event to another machine.
+
+In P#, create machine operations and send operations are non-blocking. In the case of a send operation the message is simply enqueued into the input queue of the target machine.
+
+## Different ways to use P#
+There are many different ways that someone can use P# to test existing systems, or build new highly-reliable ones:
+- P# can be used just for systematically testing an existing message-passing system, by modeling its environment (e.g. a client) and/or components of the system.
+- The _surface syntax_ of P# can be used to write an entire system from scratch (see an example [here](https://github.com/p-org/PSharp/blob/master/Samples/PingPong/PingPong.PSharpLanguage/Server.psharp)). The surface P# syntax directly extends C# with new language constructs, which allows for rapid prototyping. However, to use the surface syntax, a developer has to use the P# compiler, which is built on top of Roslyn. The main disadvantage of this approach is that P# does not yet fully integrate with the Visual Studio integrated development environment (IDE), although we are actively working on this (see [here](https://github.com/p-org/PSharp/issues/128)), and thus does not support high-productivity features such as IntelliSense (e.g. for auto-completition and automated refactoring).
+- P# can be used as a C# library to write an entire system from scratch (see an example [here](https://github.com/p-org/PSharp/blob/master/Samples/PingPong/PingPong.PSharpLibrary/Server.cs)). This approach is slightly more verbose than the above, but allows full integration with Visual Studio. Note that most examples in this guide will use the P# surface syntax, since it is less verbose.
 
 In this guide, we will show how to write a program using the high-level P# syntax, but the same principles apply when using P# as a C# library (we show the example program using the P# library below).
 
