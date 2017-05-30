@@ -1,0 +1,11 @@
+A P# program is expected to be free of data races. This means that two different machines should not race on the access to the same object, unless both accesses are reads. Typically, the programmer should have an ownership protocol in mind to associate a unique owner machine to an object when writes have to be performed on the object. An exception to this rule is when using `Microsoft.PSharp.SharedObject`.
+
+# `Microsoft.PSharp.SharedObjects` 
+
+We have designed multiple shared data structures for use in P# programs that can considerably simplify the development of a P# program. Instances of these data structures can be shared freely and accessed by multiple machines, even when performing write operations. There is a simple API for creating these shared objects. Currently three kinds of shared objects are available: [`SharedCounter`](https://github.com/p-org/PSharp/blob/master/Libraries/SharedObjects/SharedCounter/ISharedCounter.cs#L20), [`SharedRegister<T>`](https://github.com/p-org/PSharp/blob/master/Libraries/SharedObjects/SharedRegister/ISharedRegister.cs#L23) and [`SharedDictionary`](https://github.com/p-org/PSharp/blob/master/Libraries/SharedObjects/SharedDictionary/ISharedDictionary.cs#L20), but more may be made available in the future. These data-structures can be instantiated from these APIs. 
+
+Internally, these data structures are written so that they use fast thread-safe implementations in production runs of P# program. For instance, `SharedCounter` uses [`Interlocked`](https://docs.microsoft.com/en-us/dotnet/standard/threading/interlocked-operations) operations, `SharedRegister` uses small critical sections implemented using locks and `SharedDictionary` uses a [`ConcurrentDictionary`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2?view=netframework-4.7). However, during bug-finding mode (i.e., while running tests under `PSharpTester`) the implementation automatically switches to use a `Machine` that serializes all accesses to the object. Thus, `PSharpTester` sees a usual P# program with no synchronization operations other than `Machine` creation and message passing. 
+
+At the moment, the APIs used to implement `SharedObjects` are internal to P#. They may be made available externally in the future so that users can create their own library of fancy data structures.
+
+
