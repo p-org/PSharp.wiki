@@ -8,4 +8,4 @@ Internally, these data structures are written so that they use fast thread-safe 
 
 At the moment, the APIs used to implement `SharedObjects` are internal to P#. They may be made available externally in the future so that users can create their own library of fancy data structures.
 
-
+**Example**: See how [this sample](https://github.com/p-org/PSharp/blob/master/Tests/SharedObjects.Tests.Unit/Mixed/MixedProductionTest.cs#L103) shares a `SharedDictionary` object and a `SharedCounter` object between two machines that access the objects concurrently.
