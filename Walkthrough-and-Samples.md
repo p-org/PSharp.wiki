@@ -48,7 +48,7 @@ state SomeState {
 }
 ```
 
-A code block indicated by `entry { ... }` denotes an action that will be executed when the machine transitions to the state, while a code block indicated by `exit { ... }` denotes an action that will be executed when the machine leaves the state. Actions in P# are essentially C# methods with no input parameters and `void` return type. P# actions can contain arbitrary P# and C# statements. However, since we want to explicitly declare all sources of asynchrony using P#, we only allow the use of _sequential_ C# code inside a P# machine (note that in practise, we just _assume_ that the C# code is sequential, as it would be very challenging to impose this rule in real life programs).
+A code block indicated by `entry { ... }` denotes an action that will be executed when the machine transitions to the state, while a code block indicated by `exit { ... }` denotes an action that will be executed when the machine leaves the state. Actions in P# are essentially C# methods with no input parameters and `void` return type. P# actions can contain arbitrary P# and C# statements. However, since we want to explicitly declare all sources of asynchrony using P#, we only allow the use of _sequential_ C# code inside a P# machine, with [some exceptions](https://github.com/p-org/PSharp/wiki/Object-Sharing-in-P%23). In practise, we just _assume_ that the C# code is sequential, as it would be very challenging to impose this rule in real life programs.
 
 An example of an `entry` action is the following:
 ```
