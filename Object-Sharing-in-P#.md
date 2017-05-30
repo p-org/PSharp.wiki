@@ -1,6 +1,6 @@
-A P# program is expected to be free of data races. This means that two different machines should not race on the access to the same object, unless both accesses are reads. Typically, the programmer should have an ownership protocol in mind to associate a unique owner machine to an object when writes have to be performed on the object. An exception to this rule is when using `Microsoft.PSharp.SharedObject`.
+A P# program is expected to be free of data races. This means that two different machines should not race on the access to the same object, unless both accesses are reads. Typically, the programmer should have an ownership protocol in mind to associate a unique owner machine to an object when writes have to be performed on the object. An exception to this rule is when using `Microsoft.PSharp.SharedObjects`.
 
-# `Microsoft.PSharp.SharedObjects` 
+# Microsoft.PSharp.SharedObjects
 
 We have designed multiple shared data structures for use in P# programs that can considerably simplify the development of a P# program. Instances of these data structures can be shared freely and accessed by multiple machines, even when performing write operations. There is a simple API for creating these shared objects. Currently three kinds of shared objects are available: [`SharedCounter`](https://github.com/p-org/PSharp/blob/master/Libraries/SharedObjects/SharedCounter/SharedCounter.cs), [`SharedRegister<T>`](https://github.com/p-org/PSharp/blob/master/Libraries/SharedObjects/SharedRegister/SharedRegister.cs) and [`SharedDictionary`](https://github.com/p-org/PSharp/blob/master/Libraries/SharedObjects/SharedDictionary/SharedDictionary.cs), but more may be made available in the future. 
 
