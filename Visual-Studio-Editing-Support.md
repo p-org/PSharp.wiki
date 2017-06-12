@@ -5,6 +5,9 @@ is to write all machine and state declarations compactly in P# syntax. And write
 the actual event handlers in C# syntax in a C# file to get full use of 
 IDE features of VS, including debugging.
 
+## Prerequisites
+Build P# as described [here](https://github.com/p-org/PSharp/wiki/Build-Instructions).
+
 ## Sample
 
 Set the environment variable `PSharpBinaries` to point to the `Psharp\Binaries` folder. Then
