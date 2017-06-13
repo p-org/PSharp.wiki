@@ -5,6 +5,8 @@ is to write all machine and state declarations compactly in P# syntax. And write
 the actual event handlers in C# syntax in a C# file to get full use of 
 IDE features of VS, including debugging.
 
+**Note:** that the below is required **only** if you want to write a P# program using the high-level syntax. If you simply want to use P# as a C# library, then skip this section and just reference the `Microsoft.PSharp.dll` from your `.csproj` file.
+
 ## Prerequisites
 Build P# as described [here](https://github.com/p-org/PSharp/wiki/Build-Instructions).
 
@@ -41,4 +43,3 @@ Mark “Build Action” for all .psharp files to PSharp. See image:
 
 1. Do a debug build for producing the `dll`/`exe` for testing. A release build should also be fine, but we have never tested `PSharpTester` with a release `dll` before.
 2. If you edit a type in a .psharp file and save the file, it will not automatically show up in the C# world. You’ll need to hit build first (it is fine even if the whole project doesn’t build).
- 
