@@ -1,5 +1,4 @@
 # Writing Mixed P# and C# code
-
 A useful convention when writing mixed C# and P# programs
 is to write all machine and state declarations compactly in P# syntax. And write
 the actual event handlers in C# syntax in a C# file to get full use of 
@@ -11,12 +10,10 @@ IDE features of VS, including debugging.
 Build P# as described [here](https://github.com/p-org/PSharp/wiki/Build-Instructions).
 
 ## Sample
-
 Set the environment variable `PSharpBinaries` to point to the `Psharp\Binaries` folder. Then
 open `Samples/VisualStudio/MixedCSharpPsharpEditing/MixedCSharpPsharpEditing.sln`.
 
 ## Useful Instructions
-
 You will find the following instructions useful. We already follow these in the sample indicated above. These instructions will:
 
 - Allow the use of Intellisense in the C# world. You will even see types (such as events, machines, etc.) defined in the P# syntax.
@@ -24,20 +21,17 @@ You will find the following instructions useful. We already follow these in the 
 - You can build directly from Visual Studio. No need to use `PSharpCompiler`.
 
 ## How to use
-
-Make sure that the environment variable PSharpBinaries points to the “psharp\binaries” folder (absolute path).
-
 Update your csproj file to include a reference to psharp.targets as follows:
  
     <!-- This line will already be present towards the bottom of the csproj file -->
     <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" /> 
     <!-- Insert this line -->
-    <Import Project="$(PSharpBinaries)\PSharp.targets" />       
+    <Import Project="$(PSharpBinaries)\PSharp.targets" /> 
+
+Make sure that the environment variable `$(PSharpBinaries)` points to the `PSharp\Binaries` folder (absolute path). Or change the `$(PSharpBinaries)` to the path, if you do not want to use an environment variable.
  
 Mark “Build Action” for all .psharp files to PSharp. See image:
 ![Setting Build Action to PSharp](https://github.com/p-org/PSharp/blob/master/Docs/Figures/BuildActionToPSharp.png)
-
-
 
 ## To keep in mind
 
