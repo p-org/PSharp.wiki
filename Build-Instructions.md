@@ -1,19 +1,32 @@
+# Prerequisites
+Install Visual Studio 2017.
+
+Optional: Get the [Visual Studio 2017 SDK](https://www.microsoft.com/en-us/download/details.aspx?id=46850) to be able to compile the P# visual studio extension (syntax highlighting). Only for the high-level P# language.
+
 # Building the P# Project
+To build P#, either open `PSharp.sln` and build from inside Visual Studio 2017, or run the following powershell script (available in the root directory) from the Visual Studio 2017 developer command prompt:
+```
+powershell -c .\build.ps1
+```
 
-1. Get Visual Studio 2015 (required for Microsoft Roslyn).
-2. Clone this project and compile using VS2015.
-
-If you are building with Visual Studio 2017, you may need to install [Microsoft Build Tools 2015](https://www.microsoft.com/en-us/download/details.aspx?id=48159) if its not already installed.
-
-Optional: Get the [Visual Studio 2015 SDK](https://www.microsoft.com/en-us/download/details.aspx?id=46850) to be able to compile the P# visual studio extension (syntax highlighting). Only for the high-level P# language.
+# Building the samples
+To build the samples, run the above script with the `samples` option:
+```
+powershell -c .\build.ps1 -samples
+```
 
 # Running the tests
-
 To run all available unit-tests, execute the following powershell script (available in the `Tests` directory):
 ```
-.\Tests\run-tests.ps1
+.\Tests\run-unit-tests.ps1
 ```
-To run only a specific category of unit-tests, use the `-test` option to specify the category name:
+
+To run all available integration-tests, execute the following powershell script (available in the `Tests` directory):
 ```
-.\Tests\run-tests.ps1 -test core
+.\Tests\run-integration-tests.ps1
+```
+
+To run only a specific category of unit-tests, use the `-test` option to specify the category name, for example:
+```
+.\Tests\run-unit-tests.ps1 -test core
 ```
