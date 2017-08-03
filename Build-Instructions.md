@@ -4,7 +4,7 @@ Install Visual Studio 2017.
 Optional: Get the [Visual Studio 2017 SDK](https://www.microsoft.com/en-us/download/details.aspx?id=46850) to be able to compile the P# visual studio extension (syntax highlighting). Only for the high-level P# language.
 
 # Building the P# Project
-To build P#, either open `PSharp.sln` and build from inside Visual Studio 2017, or run the following powershell script (available in the root directory) from the Visual Studio 2017 developer command prompt:
+To build P#, either open `PSharp.sln` and build from inside Visual Studio 2017 (you may need to run `dotnet restore` from the command line prior to opening the solution in order to successfully compile), or run the following powershell script (available in the root directory) from the Visual Studio 2017 developer command prompt:
 ```
 powershell -c .\build.ps1
 ```
