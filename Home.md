@@ -24,7 +24,6 @@
 - [Testing Microsoft Orleans Applications](https://github.com/p-org/PSharpModels)
 
 # Documents
-- [Manual](https://github.com/p-org/PSharp/blob/master/Docs/Manual/manual.pdf)  
 - [Publications](https://github.com/p-org/PSharp/wiki/Publications)
 
 # Contributing
