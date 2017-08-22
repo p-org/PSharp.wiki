@@ -97,7 +97,7 @@ The run `PSharpTester.exe` with one of the coverage flags, as well as the other 
 * `..\bin\net46\PSharpTester.exe /i:10 /coverage .\bin\net46\PingPong.PSharpLanguage.exe`
   * This will create the directory `.\bin\net46\Output\PingPong.PSharpLanguage.exe\PSharpTesterOutput`.
   * This generates coverage files for both activity and code coverage. `/coverage` is the equivalent of specifying both `/coverage:code` and `/coverage:activity`.
-* `..\bin\net46\PSharpTester.exe /i:10 /coverage:activity .\bin\net46\PingPong.PSharpLanguage.exe /oC:\PSharp_Coverage\PingPongAsLanguage`
+* `..\bin\net46\PSharpTester.exe /i:10 /coverage:activity .\bin\net46\PingPong.PSharpLanguage.exe /o:C:\PSharp_Coverage\PingPongAsLanguage`
   * This will create the directory `C:\PSharp_Coverage\PingPongAsLanguage\PSharpTesterOutput`.
   * This generates only activity coverage.
 * `..\bin\net46\PSharpTester.exe /i:10 /coverage:activity-debug /coverage:code .\bin\net46\PingPong.PSharpLanguage.exe`
