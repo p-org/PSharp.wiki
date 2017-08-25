@@ -93,7 +93,7 @@ Change to the Samples directory.
 
 First build all the samples as described [here](https://github.com/p-org/PSharp/tree/master/Samples), or only the `PingPong.PSharpLanguage` example: `msbuild PingPong\PingPong.PSharpLanguage`
 
-The run `PSharpTester.exe` with one of the coverage flags, as well as the other options you want. Here are some minimal examples:
+Then run `PSharpTester.exe` with one of the coverage flags, as well as the other options you want. Here are some minimal examples:
 * `..\bin\net46\PSharpTester.exe /i:10 /coverage .\bin\net46\PingPong.PSharpLanguage.exe`
   * This will create the directory `.\bin\net46\Output\PingPong.PSharpLanguage.exe\PSharpTesterOutput`.
   * This generates coverage files for both activity and code coverage. `/coverage` is the equivalent of specifying both `/coverage:code` and `/coverage:activity`.
