@@ -80,6 +80,10 @@ For code coverage, `PSharpTester` instruments the `assemblyToTest` and the binar
 * Each DLL in the dependency graph between `assemblyToTest` and a `Microsoft.PSharp.dll`.
 * Any additional assemblies specified by one of the `/instr` options.
 
+By default the VS 2017 tools are used. These are set in `PSharpTester.exe.config` and can be overridden by environment variables with the same names as the app settings:
+- `VSInstrToolPath`
+- `VSPerfCmdToolPath`
+
 ## Code Coverage Output Files
 If the option `/coverage` or `/coverage:code` is passed to `PSharpTester`, the following files will be written to the [output directory](#output-file-locations) (for example, using `assemblyToTest` of `PingPong.PSharpLanguage.exe`):
 * `PingPong.PSharpLanguage.coverage`. This file contains the code coverage data that can be read by Visual Studio. To do so, load it as a file into VS, then select Mixed Debugging.
