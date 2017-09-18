@@ -36,6 +36,11 @@ create a machine `M` that "owns" `Q`. To add, send an event to `M` with `elem` a
 
 There are further standard guidelines to writing a _P# test_. The test must be idempotent and set up for repeated execution. In simple terms, it must reset its state before starting the test. This is required because `PSharpTester` execute the test method repeatedly. 
 
-## Repro
+If you have code that mostly uses `async`-`await` constructs then it would be an easy porting exercise, which may just be confined to your test code. For example, to test a web service, simply spawn multiple `Machines`, each of which invoke some web service operation (mimicking multiple concurrent user requests). Model the storage layer as its own `Machine` that services read/write requests. (Perhaps you already have a mock of the storage layer as a lock-protected key-value store; simply convert that to a machine instead.) 
 
-There is an additional requirement: the code should also be deterministic once the concurrent interleaving between `Machines` is fixed. This means, for instance, the code should not make branching decisions based on the current time. In order to simulate timeout, it can rely on P# runtime's `Random` API, which in turn will provide higher coverage during testing (by exploring both the non-timeout as well as timeout scenarios). This requirement is necessary to reproduce a trace reported by `PSharpTester` but can also help in achieving higher coverage. Some of `PSharpTester` strategies rely on determinism to systematically explore different interleavings.
+A detailed account of how we applied this strategy to test the `ExtentManager` of Azure XStore is given in our [paper](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/04/paper-1.pdf) (see section 3). 
+
+
+## Controlled Non-Determinism
+
+There is an additional requirement for `PSharpTester`. The C# code must be deterministic once the concurrent interleaving between `Machines` is fixed. This means, for instance, the code should not make branching decisions based on the current time. In order to simulate timeout, one can instead rely on P# runtime's `Random` API, which in turn will provide higher coverage during testing (by exploring both the non-timeout as well as timeout scenarios). This requirement is necessary to reproduce a trace reported by `PSharpTester` but can also help in achieving higher coverage. Some of `PSharpTester` strategies rely on controlled non-determinism to systematically explore different interleavings.
