@@ -10,7 +10,7 @@ The reason for all these restrictions is that `PSharpTester` needs to be aware o
 
 Despite serializing the execution on a single thread, the restrictions that we had outlined above guarantee that `PSharpTester` can cover all behaviors of the program in the limit. Getting there will, of course, take infinite time because there may be infinitly many executions of the program, nonetheless, the completeness-in-the-limit is an important guarantee that any testing solution must have. (Testing natively on the hardware without `PSharpTester` does not offer this guarantee.)
  
-Relaxing the restrictions on the `C#` code can either have no effect (the _good_) or `PSharpTester` may lose completeness (the _bad_) or it may start to deadlock (the _ugly_).
+Relaxing the restrictions on the `C#` code can either have no effect (the _good_) or `PSharpTester` may lose completeness (the _bad_) or it may start to deadlock (the _ugly_). Let us now understand these three cases, which in turn will help us determine rules that we must follow to test existing non-P# systems. 
 
 ## Repro
 
