@@ -14,6 +14,11 @@ Despite serializing the execution on a single thread, the restrictions that we h
  
 Relaxing the restrictions on the `C#` code can either cause `PSharpTester` to lose completeness or it may start to deadlock or crash. The former outcome is the acceptable one: we still dramatically gain testing coverage by using `PSharpTester` over naïve testing. (It also makes way for a pay-as-you-go-model: as more code is made P#-compliant, the coverage keeps improving and fully-P#-compliant code offers completeness.) It is the latter (deadlocks and crashes) that we must avoid. 
 
+## Async-Await Code
+
+To make the discussion meaningful, we restrict our attention to mostly `async`-`await` code. By this I mean a software component that asynchronously handles client requests that may arrive at any time, and sends back a response when its done servicing them. Internally, it may use other such components: it delegates work to them asynchronously and waits for their response. An asynchronous API can be offered as `async` C# procedures or by other means such as message passing. Such components are typical in Azure, where for example, Azure users pump in requests and the component must service them while making use of backend services such as storage, all of which must be done asynchronously for lower latency and higher throughput. Similar scenarios also exist very commonly inside the operating systems such as drivers, but the language of choice there is `C` or `C++`, not a managed solution like C#. Use [P](https://github.com/p-org/P) or [P3](https://github.com/p-org/P3) if you operate in that world.
+
+
 
 ## Repro
 
