@@ -32,7 +32,9 @@ lock(l) {
 }
 ```
 
-create a machine `M` that "owns" `Q`. To add, send an event to `M` with `elem` as the payload. This will ensure `PSharpTester` considers different orders of execution of the critical section.
+create a machine `M` that "owns" `Q`. To add, send an event to `M` with `elem` as the payload. This will ensure `PSharpTester` considers different orders of execution of the critical section. Another option is to convert `Q` to a  `ConcurrentQueue` and avoid the lock altogether. This reduces chances of a deadlock by accidently invoking certain methods inside a critical section, but it has the same problem of loss of coverage.
+
+There are further standard guidelines to writing a _P# test_. The test must be idempotent and set up for repeated execution. In simple terms, it must reset its state before starting the test. This is required because `PSharpTester` execute the test method repeatedly. 
 
 ## Repro
 
