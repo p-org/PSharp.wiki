@@ -16,9 +16,11 @@ Relaxing the restrictions on the `C#` code can either cause `PSharpTester` to lo
 
 ## Async-Await Code
 
-To make the discussion meaningful, we restrict our attention to mostly `async`-`await` code. By this we mean a software component that asynchronously handles client requests that may arrive at any time, and sends back a response when its done servicing them. Internally, it may use other such components: it delegates work to them asynchronously and waits for their response. An asynchronous API can be offered as `async` C# procedures or by other means such as message passing. Such components are typical in web services, where for example, users pump in requests at any time and the service must process them asynchronously; it cannot afford to block subsequent requests before it finishes the first. Further, the service might use a backing store for persistence and fault tolerance. The store itself may offer asynchronous read/write functionality and the service must manage that complexity as well to ensure low latency and high throughput. 
+To make the discussion meaningful, we restrict our attention to mostly `async`-`await` code. By this we mean a software component that asynchronously handles client requests that may arrive at any time, and sends back a response when it's done servicing them. Internally, it may use other such components: it delegates work to them asynchronously and waits for their response. An asynchronous API can be offered as `async` C# procedures or by other means such as message passing. Such components are typical in web services, where for example, users pump in requests at any time and the service must process them asynchronously; it cannot afford to block subsequent requests before it finishes the first. Further, the service might use a backing store for persistence and fault tolerance. The store itself may offer asynchronous read/write functionality and the service must manage that complexity as well to ensure low latency and high throughput. 
 
-Similar scenarios also exist very commonly inside the operating systems such as [drivers](https://blogs.msdn.microsoft.com/b8/2011/08/22/building-robust-usb-3-0-support/), but the language of choice there is `C` or `C++`, not a managed language like C#. Use [P](https://github.com/p-org/P) or [P3](https://github.com/p-org/P3) if you operate in that world. 
+
+
+Similar scenarios also exist very commonly inside the operating systems such as [drivers](https://blogs.msdn.microsoft.com/b8/2011/08/22/building-robust-usb-3-0-support/), but the language of choice there is `C` or `C++`, not a managed language like `C#`. Use [P](https://github.com/p-org/P) or [P3](https://github.com/p-org/P3) if you operate in that world. 
 
 ## Testing Strategy
 
