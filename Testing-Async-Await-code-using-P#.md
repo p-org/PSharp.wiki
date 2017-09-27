@@ -16,32 +16,73 @@ Relaxing the restrictions on the `C#` code can either cause `PSharpTester` to lo
 
 ## Async-Await Code
 
-To make the discussion meaningful, we restrict our attention to mostly `async`-`await` code. By this we mean a software component that asynchronously handles client requests that may arrive at any time, and sends back a response when it's done servicing them. Internally, it may use other such components: it delegates work to them asynchronously and waits for their response. An asynchronous API can be offered as `async` C# procedures or by other means such as message passing. Such components are typical in web services, where for example, users pump in requests at any time and the service must process them asynchronously; it cannot afford to block subsequent requests before it finishes the first. Further, the service might use a backing store for persistence and fault tolerance. The store itself may offer asynchronous read/write functionality and the service must manage that complexity as well to ensure low latency and high throughput. 
+To make the discussion meaningful, we restrict our attention to mostly `async`-`await` code. By this we mean a software component that asynchronously handles client requests that may arrive at any time, and sends back a response when it's done servicing them. Internally, it may use other such components: it delegates work to them asynchronously and waits for their response. Such components are typical in web services, where for example, users pump in requests at any time and the service must process them asynchronously; it cannot afford to block subsequent requests before it finishes the first. Further, the service might use a backing store for persistence and fault tolerance. Lets take an example. Suppose that our component offers the following methods for processing client requests:
 
-
-
-Similar scenarios also exist very commonly inside the operating systems such as [drivers](https://blogs.msdn.microsoft.com/b8/2011/08/22/building-robust-usb-3-0-support/), but the language of choice there is `C` or `C++`, not a managed language like `C#`. Use [P](https://github.com/p-org/P) or [P3](https://github.com/p-org/P3) if you operate in that world. 
-
-## Testing Strategy
-
-To use `PSharpTester` we must tame the `C#` code and work towards exposing the concurrency to P#. First and foremost, the code must not spawn `Tasks` (same applies to `Threads` but to keep things simple, we're going to assume there is no `Thread` creation in the code). This is the most important rule to follow. Creation of `Tasks` will surely make `PSharpTester` unusable. To eliminate `Task` creation, try replacing them with `Machine` creation instead which should work for the most part. Let us consider some examples. Your code may be using a `Timer` to register a periodic callback. Instead, create a `TimerMachine` that either invokes the callback periodically (or non-deterministically using P#'s `Random`) or sends an event to the `Task` (now a `Machine`) that created the `Timer`. Your code may use multiple tasks to model multiple concurrent client requests. Instead, create a harness `Machine` that spawns multiple `Machines`, one for servicing each request. 
-
-Once the `Task` creation is eliminated, the next item of focus is the use of synchronization. When multiple `Tasks` can share a reference to the same object, they will use synchronization in the form of `locks` to guard access to that object. When `Tasks` get converted to `Machines`, this implies actions of different machines might share objects and invoke non-P# synchronization. For `PSharpTester` scheduling to work without causing deadlocks, one must be careful with such synchronization. A simple rule of thumb is that a P# API should not be invoked while holding a lock. Short synchronization blocks that guard access to a flag or a simple container should be likely be fine, except that `PSharpTester` loses completeness (practically, there is a loss in coverage). To regain more coverage, consider lifting the synchronization blocks to be hosted in their own `Machine`. Let us take an example: suppose our code has a static field `Queue<int> Q` that may be concurrently accessed by multiple `Tasks`, thus it is protected by a lock `l`. In this case, instead of adding an element to `Q` as follows:
-
+```C#
+async Task<Response> HandleRequest1(...);
+async Task<Response> HandleRequest2(...);
 ```
-lock(l) {
-   Q.Enqueue(elem);
+
+And these procedures call external methods for interacting with a persistent store:
+
+```C#
+async Task<Data> Read(int index);
+async Task Write(int index, Data data);
+```
+
+For unit-testing such code, one might write a test method that invokes these methods in parallel and use mocks of the storage that relies on locking to be thread-safe.
+
+```C#
+void Test()
+{
+   Task.Run(async () => await HandleRequest1(...));
+   Task.Run(async () => await HandleRequest2(...));
+}
+
+async Task<Data> Read(int index) 
+{
+   lock(lck) 
+   {
+      return Task.FromResult(...);
+   }
 }
 ```
 
-create a machine `M` that "owns" `Q`. To add, send an event to `M` with `elem` as the payload. This will ensure `PSharpTester` considers different orders of execution of the critical section. Another option is to convert `Q` to a  `ConcurrentQueue` and avoid the lock altogether. This reduces chances of a deadlock by accidently invoking certain methods inside a critical section, but it has the same problem of loss of coverage.
+Note: Similar scenarios also exist very commonly inside the operating systems such as [drivers](https://blogs.msdn.microsoft.com/b8/2011/08/22/building-robust-usb-3-0-support/), but the language of choice there is `C` or `C++`, not a managed language like `C#`. Use [P](https://github.com/p-org/P) or [P3](https://github.com/p-org/P3) if you operate in that world. 
+
+## Testing Strategy
+
+To use `PSharpTester` we must tame the `C#` code and work towards exposing the concurrency to P#. First and foremost, the code must not spawn `Tasks` (same applies to `Threads` but to keep things simple, we're going to assume there is no `Thread` creation in the code). This is the most important rule to follow. Creation of `Tasks` will surely make `PSharpTester` unusable. To eliminate `Task` creation, try replacing them with `Machine` creation instead, which should work for the most part. For our running example, we modify our `Test` method to instead create machines:
+
+```C#
+[Microsoft.PSharp.Test]
+void Test(PSharpRuntime runtime)
+{
+   runtime.CreateMachine(typeof(RunTask), new TaskPayload(async () => await HandleRequest1(...)));
+   runtime.CreateMachine(typeof(RunTask), new TaskPayload(async () => await HandleRequest2(...)));
+}
+```
+
+Here, `RunTask` is a special machine that simply invokes the payload method given to it. Look at the sample [here](https://github.com/p-org/PSharpLab/tree/master/Samples/Experimental/SingleTaskMachine) to get a hang of it. Or one may create their own special machine for invoking `HandleRequest1` or `HandleRequest2`. Any way of replacing `Task` creation with `Machine` creation is fine.
+
+Another example: your code may be using a `Timer` to register a periodic callback. Instead, create a `TimerMachine` that either invokes the callback periodically (or non-deterministically using P#'s `Random`) or sends an event to the `Task` (now a `Machine`) that created the `Timer`. Sample code is [here](https://github.com/p-org/PSharp/tree/master/Samples/Raft/Raft.PSharpLibrary/Timers).
+
+Once the `Task` creation is eliminated, the next item of focus is the use of synchronization. When multiple `Tasks` can share a reference to the same object, they will use synchronization in the form of `locks` to guard access to that object. When `Tasks` get converted to `Machines`, this implies actions of different machines might share objects and invoke non-P# synchronization. For `PSharpTester` scheduling to work without causing deadlocks, one must be careful with such synchronization. A simple rule of thumb is that a P# API should not be invoked while holding a lock. Short synchronization blocks that guard access to a flag or a simple container should be likely be fine, except that `PSharpTester` loses completeness (practically, there is a loss in coverage). To regain more coverage, consider lifting the synchronization blocks to be hosted in their own `Machine`. For our running example, we can write a machine `StorageMachine` to mock calls to `Read` and `Write` and do something like the following instead of locking:
+
+```C#
+async Task<Data> Read(int index) 
+{
+   Send(typeof(StorageMachine), new ReadEvent(index));
+   var r = await Receive(typeof(ReadResponse));
+   return r.Data;
+}
+```
+
+The `StorageMachine` can perform `Read` and `Write` functionality atomically (without needed to grab a lock as `P#` guarantees methods of a single machine are not executed in parallel). This mocking will ensure `PSharpTester` considers different orders of execution of the `Read/Write` critical section. 
 
 There are further standard guidelines to writing a _P# test_. The test must be idempotent and set up for repeated execution. In simple terms, it must reset its state before starting the test. This is required because `PSharpTester` execute the test method repeatedly. 
 
-If you have code that mostly uses `async`-`await` constructs then it would be an easy porting exercise, which may just be confined to your test code. For example, to test a web service, simply spawn multiple `Machines`, each of which invoke some web service operation (mimicking multiple concurrent user requests). Model the storage layer as its own `Machine` that services read/write requests. (Perhaps you already have a mock of the storage layer as a lock-protected key-value store; simply convert that to a machine instead.) 
-
-A detailed account of how we applied this strategy to test the `ExtentManager` of Azure Storage vNext is given in our [paper](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/04/paper-1.pdf) (see section 3). 
-
+If you have code that mostly uses `async`-`await` constructs then it would be an easy porting exercise, which may just be confined to your test code. A detailed account of how we applied this strategy to test the `ExtentManager` of Azure Storage vNext is given in our [paper](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/04/paper-1.pdf) (see section 3). 
 
 ## Controlled Non-Determinism
 
