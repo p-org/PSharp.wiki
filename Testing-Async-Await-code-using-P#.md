@@ -1,5 +1,3 @@
-# Under Construction!
-
 The P# language was designed to ease the development of event-driven programs. P# forces the programmer to think of their design in terms of state machines driven by events passed back-and-forth between them. This style lends itself naturally to the asynchronous world. Tasks are kept short and their continuations are stitched together through events that arrive asynchronously. The complexity of testing and exploration is managed by the `PSharpTester` that systematically enumerates different interleavings and provides high "concurrency" coverage. While the intended use-case of P# is for the development of new systems, we do acknowledge that the more common need is going to be for testing of existing code. Can P# help there? We think so, especially for code that is primarily `async`-`await` C#. But we first need to understand how `PSharpTester` works. 
 
 ## `PSharpTester` Requirements
