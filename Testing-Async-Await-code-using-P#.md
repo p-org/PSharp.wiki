@@ -39,6 +39,7 @@ void Test()
    Task.Run(async () => await HandleRequest2(...));
 }
 
+// mock
 async Task<Data> Read(int index) 
 {
    lock(lck) 
@@ -52,7 +53,7 @@ Note: Similar scenarios also exist very commonly inside the operating systems su
 
 ## Testing Strategy
 
-To use `PSharpTester` we must tame the `C#` code and work towards exposing the concurrency to P#. First and foremost, the code must not spawn `Tasks` (same applies to `Threads` but to keep things simple, we're going to assume there is no `Thread` creation in the code). This is the most important rule to follow. Creation of `Tasks` will surely make `PSharpTester` unusable. To eliminate `Task` creation, try replacing them with `Machine` creation instead, which should work for the most part. For our running example, we modify our `Test` method to instead create machines:
+To use `PSharpTester` we must tame the `C#` code and work towards exposing the concurrency to P#. First and foremost, _the code must not spawn `Tasks` (same applies to `Threads`)_. This is the most important rule to follow. Creation of `Tasks` will surely make `PSharpTester` unusable. To eliminate `Task` creation, try replacing them with `Machine` creation instead, which should work for the most part. For our running example, we modify our `Test` method to instead create machines:
 
 ```C#
 [Microsoft.PSharp.Test]
@@ -67,7 +68,7 @@ Here, `RunTask` is a special machine that simply invokes the payload method give
 
 Another example: your code may be using a `Timer` to register a periodic callback. Instead, create a `TimerMachine` that either invokes the callback periodically (or non-deterministically using P#'s `Random`) or sends an event to the `Task` (now a `Machine`) that created the `Timer`. Sample code is [here](https://github.com/p-org/PSharp/tree/master/Samples/Raft/Raft.PSharpLibrary/Timers).
 
-Once the `Task` creation is eliminated, the next item of focus is the use of synchronization. When multiple `Tasks` can share a reference to the same object, they will use synchronization in the form of `locks` to guard access to that object. When `Tasks` get converted to `Machines`, this implies actions of different machines might share objects and invoke non-P# synchronization. For `PSharpTester` scheduling to work without causing deadlocks, one must be careful with such synchronization. A simple rule of thumb is that a P# API should not be invoked while holding a lock. Short synchronization blocks that guard access to a flag or a simple container should be likely be fine, except that `PSharpTester` loses completeness (practically, there is a loss in coverage). To regain more coverage, consider lifting the synchronization blocks to be hosted in their own `Machine`. For our running example, we can write a machine `StorageMachine` to mock calls to `Read` and `Write` and do something like the following instead of locking:
+Once the `Task` creation is eliminated, the next item of focus is the use of synchronization. When multiple `Tasks` can share a reference to the same object, they will use synchronization in the form of `locks` to guard access to that object. When `Tasks` get converted to `Machines`, this implies actions of different machines might share objects and invoke non-P# synchronization. For `PSharpTester` scheduling to work without causing deadlocks, one must be careful with such synchronization. _A simple rule of thumb is that a P# API should not be invoked while holding a lock_. Short synchronization blocks that guard access to a flag or a simple container should be likely be fine, except that `PSharpTester` loses completeness (practically, there is a loss in coverage). To regain more coverage, _consider lifting the synchronization blocks to be hosted in their own `Machine`_. For our running example, we can write a machine `StorageMachine` to mock calls to `Read` and `Write` and do something like the following instead of locking:
 
 ```C#
 async Task<Data> Read(int index) 
@@ -78,9 +79,9 @@ async Task<Data> Read(int index)
 }
 ```
 
-The `StorageMachine` can perform `Read` and `Write` functionality atomically (without needed to grab a lock as `P#` guarantees methods of a single machine are not executed in parallel). This mocking will ensure `PSharpTester` considers different orders of execution of the `Read/Write` critical section. 
+The `StorageMachine` can perform `Read` and `Write` functionality atomically (without needing to grab a lock as `P#` guarantees methods of a single machine are not executed in parallel). This mocking will ensure `PSharpTester` considers different orders of execution of the `Read/Write` critical section. 
 
-There are further standard guidelines to writing a _P# test_. The test must be idempotent and set up for repeated execution. In simple terms, it must reset its state before starting the test. This is required because `PSharpTester` execute the test method repeatedly. 
+There are further standard guidelines to writing a P# test. _The test must be idempotent and set up for repeated execution_. In simple terms, it must reset its state before starting the test. This is required because `PSharpTester` execute the test method repeatedly. 
 
 If you have code that mostly uses `async`-`await` constructs then it would be an easy porting exercise, which may just be confined to your test code. A detailed account of how we applied this strategy to test the `ExtentManager` of Azure Storage vNext is given in our [paper](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/04/paper-1.pdf) (see section 3). 
 
