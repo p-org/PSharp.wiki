@@ -13,6 +13,9 @@
 - [Effectively Checking Liveness Properties](https://github.com/p-org/PSharp/wiki/Effectively-Checking-Liveness-Properties)
 - [Logging](https://github.com/p-org/PSharp/wiki/Logging) and [Operation Group Tracking](https://github.com/p-org/PSharp/wiki/Operation-Groups-Tracking)
 
+# Miscellaneous
+- [Testing Async-Await Code using P#](https://github.com/p-org/PSharp/wiki/Testing-Async-Await-Code-using-P%23)
+
 # Tools
 - [P# Compiler](https://github.com/p-org/PSharp/wiki/Compilation)
 - [P# Trace Viewer](https://github.com/p-org/PSharp/wiki/Trace-Viewing)
