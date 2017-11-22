@@ -11,6 +11,7 @@
 - [Object Sharing](https://github.com/p-org/PSharp/wiki/Object-Sharing-in-P%23)
 - [Code Coverage and Visualization](https://github.com/p-org/PSharp/wiki/P%23-Code-Coverage-and-Visualization)
 - [Effectively Checking Liveness Properties](https://github.com/p-org/PSharp/wiki/Effectively-Checking-Liveness-Properties)
+- [Uncaught Exceptions Semantics](https://github.com/p-org/PSharp/wiki/Uncaught-exceptions-semantics)
 - [Logging](https://github.com/p-org/PSharp/wiki/Logging) and [Operation Group Tracking](https://github.com/p-org/PSharp/wiki/Operation-Groups-Tracking)
 
 # Miscellaneous
