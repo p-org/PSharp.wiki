@@ -1,4 +1,4 @@
-P# `Machines` can execute arbitrary C# code in their actions. This page discusses what happens if such an exception is not caught in the action itself. As is usual in [asynchronous programming](https://docs.microsoft.com/en-us/dotnet/standard/parallel-programming/exception-handling-task-parallel-library), one should be careful with uncaught exception to make sure they don't do unnoticed. 
+P# `Machines` can execute arbitrary C# code in their actions. This page discusses what happens if such an exception is not caught inside the action itself. As is usual in [asynchronous programming](https://docs.microsoft.com/en-us/dotnet/standard/parallel-programming/exception-handling-task-parallel-library), one should be careful with uncaught exception to make sure they don't do unnoticed. 
 
 In test mode (i.e., when running a test with `PSharpTester`), all uncaught exceptions are an error. `PSharpTester` will stop the execution at that point and report an error to the user. Simple.
 
