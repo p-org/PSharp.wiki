@@ -48,7 +48,7 @@ state SomeState {
 }
 ```
 
-A code block indicated by `entry { ... }` denotes an action that will be executed when the machine transitions to the state, while a code block indicated by `exit { ... }` denotes an action that will be executed when the machine leaves the state. Actions in P# are essentially C# methods with no input parameters and `void` return type. P# actions can contain arbitrary P# and C# statements. However, since we want to explicitly declare all sources of asynchrony using P#, we only allow the use of _sequential_ C# code inside a P# machine, with [some exceptions](https://github.com/p-org/PSharp/wiki/Object-Sharing-in-P%23). In practise, we just _assume_ that the C# code is sequential, as it would be very challenging to impose this rule in real life programs.
+A code block indicated by `entry { ... }` denotes an action that will be executed when the machine transitions to the state, while a code block indicated by `exit { ... }` denotes an action that will be executed when the machine leaves the state. Actions in P# are essentially C# methods with no input parameters and `void` return type. P# actions can contain arbitrary P# and C# statements. However, since we want to explicitly declare all sources of asynchrony using P#, we only allow the use of _sequential_ C# code inside a P# machine, with [some exceptions](https://github.com/p-org/PSharp/wiki/Object-Sharing-in-P%23). In practice, we just _assume_ that the C# code is sequential, as it would be very challenging to impose this rule in real life programs.
 
 An example of an `entry` action is the following:
 ```
@@ -62,7 +62,7 @@ entry {
 
 The above action contains the three most important P# statements. The `create` statement is used to create a new instance of the `Client` machine. A reference to this instance is stored in the `client` field. Next, the `send` statement is used to send an event (in this case the events `Config` and `Ping`) to a target machine (in this case the machine whose address is stored in the field `client`).
 
-When an event is being send, it is enqueued in the event queue of the target machine, which can then dequeue the received event, and handle it asynchronously from the sender machine. Finally, the `raise` statement is used to send an event to the caller machine (i.e. to itself). Like calling a `send`, when a machine raises an event, it still continues execution of the enclosing code block. However, when the current machine action finishes, instead of dequeuing from the inbox, the machine immediately handles the raised event.
+When an event is being sent, it is enqueued in the event queue of the target machine, which can then dequeue the received event, and handle it asynchronously from the sender machine. Finally, the `raise` statement is used to send an event to the caller machine (i.e. to itself). Like calling a `send`, when a machine raises an event, it still continues execution of the enclosing code block. However, when the current machine action finishes, instead of dequeuing from the inbox, the machine immediately handles the raised event.
 
 In P#, events (e.g. `Ping`, `Unit` and `Config` in the above example) can be declared as follows:
 ```
@@ -190,7 +190,7 @@ public class HostProgram {
 }
 ```
 
-\noindent
+
 The developer must first import the P# runtime library (`Microsoft.PSharp.dll`), then create a `PSharpRuntime` instance, and finally invoke the `CreateMachine` runtime method to instantiate the first P# machine (`Server` in the above example).
 
 The `CreateMachine` method is part of the .NET interoperability API (a set of methods for calling P# from native C# code) that is exposed by `PSharpRuntime`. This method accepts as a parameter the type of the machine to be instantiated, and returns an object of the `MachineId` type, which contains a reference to the created P# machine. Because `CreateMachine` is an asynchronous method, we call the `Console.ReadLine` method, which pauses the main thread until a console input has been given, so that the host C# program does not exit prematurely.
@@ -225,15 +225,17 @@ namespace PingPong {
     
     void InitOnEntry() {
       this.Client = this.CreateMachine(typeof(Client));
-      this.Send(this.Client, new Config(this));
+      this.Send(this.Client, new Config(this.Id));
       this.Raise(new Unit());
     }
     
+    [OnEntry(nameof(ServerActiveEntry))]
     [OnEventDoAction(typeof(Pong), nameof(SendPing))]
-    class Active : MachineState {
-      protected override void OnEntry() {
-        (this.Machine as Server).SendPing();
-      }
+    class Active : MachineState { }
+
+    void ServerActiveEntry()
+    {
+      this.SendPing();
     }
     
     void SendPing() {
@@ -250,7 +252,7 @@ namespace PingPong {
     class Init : MachineState { }
     
     void Configure() {
-      this.Server = (this.ReceivedEvent as Config).Trigger;
+      this.Server = (this.ReceivedEvent as Config).Target;
       this.Raise(new Unit());
     }
     
@@ -264,7 +266,10 @@ namespace PingPong {
   
   public class Program {
     static void Main(string[] args) {
-      PSharpRuntime.CreateMachine(typeof(Server));
+      Console.WriteLine("Starting machines...");
+      var configuration = Configuration.Create().WithVerbosityEnabled(1);
+      var runtime = PSharpRuntime.Create(configuration);
+      runtime.CreateMachine(typeof(Server));
       Console.ReadLine();
     }
   }
@@ -279,7 +284,7 @@ A state transition can be declared using the `[OnEventGotoState(...)]` attribute
 The following is a discussion of more advanced features of P#, such as explicit termination of machines, modeling components and the environment of a system, and specifying safety and liveness properties.
 
 ### Explicit termination of P# machines
-In order to terminate a P# machine explicitly, it must dequeue a special event named `halt`, which is provided by P# (the user cannot declare it). A `halt` event (`Halt` when using P# as a library) can be raised and/or send to another machine. Termination of a machine due to an unhandled `halt` event is valid behavior (the P# runtime does not report an error). From the point of view of formal operational semantics, a halted machine is fully receptive and consumes any event that is sent to it. The P# runtime implements this semantics efficiently by cleaning up resources allocated to a halted machine and recording that the machine has halted. An event sent to a halted machine is simply dropped. A halted machine cannot be restarted; it remains halted forever.
+In order to terminate a P# machine explicitly, it must dequeue a special event named `halt`, which is provided by P# (the user cannot declare it). A `halt` event (`Halt` when using P# as a library) can be raised and/or sent to another machine. Termination of a machine due to an unhandled `halt` event is valid behavior (the P# runtime does not report an error). From the point of view of formal operational semantics, a halted machine is fully receptive and consumes any event that is sent to it. The P# runtime implements this semantics efficiently by cleaning up resources allocated to a halted machine and recording that the machine has halted. An event sent to a halted machine is simply dropped. A halted machine cannot be restarted; it remains halted forever.
 
 ### Modeling system components using P#
 
