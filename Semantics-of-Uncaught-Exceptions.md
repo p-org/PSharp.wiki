@@ -11,7 +11,7 @@ runtime.OnFailure += delegate (Exception exception)
 };
 ```
 
-It is important that the user induces a crash to stop the program, after perhaps taking some cleanup actions. If the user doesn't do so, the runtime automatically enters a "failure" mode. Machines may continue running their current action, but no additional work will take place. The runtime stops all `Enqueue` and `Dequeue` operations in the program. Thus, messages sent will not be delivered, and already-received messages will not be dequeued. If the user wishes to suppress an exception and have the rest of the program continue normal operation, then it is best to catch the exception in the action itself using a usual `try { } catch { }` block. 
+It is important that the user induces a crash to stop the program, after perhaps taking some cleanup actions. If the user doesn't do so, the runtime automatically enters a "failure" mode. Machines may continue running their current action, but no additional work will take place. The runtime stops all `Enqueue` and `Dequeue` operations in the program. Thus, messages sent will not be delivered, and already-received messages will not be dequeued. If the user wishes to suppress an exception and have the rest of the program continue normal operation, then it is best to catch the exception in the action itself using a usual `try { } catch { }` block, or override the machine's `OnException` method to handle exceptions in one place. 
 
 ### Call Stack and Debugging
 
