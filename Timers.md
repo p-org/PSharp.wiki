@@ -79,10 +79,10 @@ When the `Ping` state processes 10 such timeouts, it stops the `pingTimer`. The 
 A final note on timers. If unspecified, then P# uses, as default, a timer of type `TimerProduction` in production mode, or a timer model of type `TimerModel` during testing. You can, instead, choose to use your own timer implementation as follows:
 
 ``` C#
-var configuration = Configuration.Create().WithVerbosityEnabled(1);
+var configuration = Configuration.Create();
 var runtime = PSharpRuntime.Create(configuration);
 runtime.SetTimerMachineType(<YourTimerMachineType>);
 ```
-The only restriction, at present, is that `YourTimerMachineType` must subclass `Machine`. 
+`YourTimerMachineType` must subclass `Machine`. 
 
 Returning to our running example, after we transition to the `Pong` state, we do an analogous operation with the `pongTimer`, and transition back to the `Ping` state, where the cycle repeats all over again.
