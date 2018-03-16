@@ -77,7 +77,7 @@ When the `Ping` state processes 10 such timeouts, it stops the `pingTimer`. The 
 There are two important points about `StopTimer`. 
 1. `StopTimer` can only be used to stop a timer `t` from a machine which created `t` in the first place. In the example, you can only stop `pingTimer` from the instance of the `Client` machine which created it. Attempting to stop `pingTimer` from any other machine results in an assertion violation.
 
-2. `StopTimer` is an asynchronous method. If you invoke it as `StopTimer(x, y)` from a function `Foo`, then the return type of `Foo` must be `Task`. Alternately, you are free to define the return type of `Foo` as you wish, if you invoke `StopTimer` as `StopTimer(x, y).Wait()`.
+2. `StopTimer` is an asynchronous method. If you invoke it as `StopTimer(x, y)` from a function `Foo`, then the return type of `Foo` must be `Task`. Alternately, you are free to define the return type of `Foo` as you wish, if you invoke `StopTimer` as `StopTimer(x, y).Wait()`. Further details on using Async/Await methods with P# can be found [here](https://github.com/p-org/PSharp/wiki/Async-Await-Support-in-P%23).
 
 A final note on timers. If unspecified, then P# uses, as default, a timer of type `TimerProduction` in production mode, or a timer model of type `TimerModel` during testing. You can, instead, choose to use your own timer implementation as follows:
 
