@@ -14,6 +14,7 @@
 - [Effectively Checking Liveness Properties](https://github.com/p-org/PSharp/wiki/Effectively-Checking-Liveness-Properties)
 - [Semantics of Uncaught Exceptions](https://github.com/p-org/PSharp/wiki/Semantics-of-Uncaught-Exceptions)
 - [Logging](https://github.com/p-org/PSharp/wiki/Logging) and [Operation Group Tracking](https://github.com/p-org/PSharp/wiki/Operation-Groups-Tracking)
+- [Timers](https://github.com/p-org/PSharp/wiki/Timers)
 
 # Miscellaneous
 - [Testing Async-Await Code using P#](https://github.com/p-org/PSharp/wiki/Testing-Async-Await-Code-using-P%23)
