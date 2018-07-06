@@ -1,8 +1,10 @@
 # Contribution Guidelines
 
-You are welcome to contribute to P# with bug fixes or new features! If you want to contribute, please open a pull request, so that we can code review your changes, discuss them, and track their progress.
+You are welcome to contribute to P# with bug fixes or new features! If you want to contribute, please open a pull request (PR), so that we can code review your changes, discuss them, and track their progress.
 
-Note, though, that we expect you to carefully follow the following guidelines, and of course use common sense.
+Always develop new features in a separate branch (master is protected), and then ask (via a PR) to review and merge (if the PR is accepted) with master. Please name feature branches as `<username>/<feature>`.
+
+Note that we expect you to carefully follow the following coding guidelines, and of course use common sense.
 
 - Use similar coding conventions as the rest of the project. The basic rule to remember is to write code in the same style as the existing/surrounding code.
 - Name variables with sensible names. Use the same style and conventions as the rest of the project (e.g. regarding `PascalCase` and `camelCase`).
